@@ -1,69 +1,137 @@
-import Image from "next/image";
+import FoldStructure from "@/components/architecture/FoldStructure";
 import styles from "./page.module.css";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
+    <div className={styles.environment}>
+      <a className={styles.skipLink} href="#main">
+        Skip to content
+      </a>
+
+      <header className={styles.header}>
+        <a
+          href="#threshold"
+          className={styles.wordmark}
+          aria-label="RK — Home"
+        >
+          RK
+        </a>
+
+        <span className={styles.headerLabel}>
+          THE FOLD / V2.0
+        </span>
+
+        <nav className={styles.navigation} aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#lab">Lab</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main id="main" tabIndex={-1}>
+        <section
+          id="threshold"
+          className={styles.hero}
+          aria-labelledby="hero-title"
+        >
+          <div className={styles.heroContent}>
+            <p className={styles.annotation}>
+              01 / THRESHOLD
+            </p>
+
+            <h1 id="hero-title" className={styles.heroTitle}>
+              RACHIT
+              <br />
+              KAUSHIK.
+            </h1>
+
+            <p className={styles.identity}>
+              Independent Builder.
+            </p>
+
+            <a href="#work" className={styles.explore}>
+              EXPLORE WORK
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div className={styles.architecture}>
+            <div className={styles.structure}>
+              <FoldStructure />
+            </div>
+
+            <span className={styles.figureLabel}>
+              FIG.001 / RECURSIVE ARCHITECTURE
+            </span>
+          </div>
+        </section>
+
+        <div className={styles.statusBar}>
+          <span>RK / DIGITAL ENVIRONMENT</span>
+          <a href="#about">SCROLL TO EXPLORE ↓</a>
+        </div>
+
+        <section id="about" className={styles.chapter}>
+          <p className={styles.annotation}>02 / PERSPECTIVE</p>
+          <h2>The builder.</h2>
           <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+            Exploring software engineering, computational
+            systems and artificial intelligence through
+            independent projects.
           </p>
-        </div>
-        <div className={styles.ctas}>
+        </section>
+
+        <section id="work" className={styles.chapter}>
+          <p className={styles.annotation}>03 / ARCHITECTURE</p>
+          <h2>Selected systems.</h2>
+
+          <div className={styles.projects}>
+            <article className={styles.project}>
+              <span className={styles.annotation}>
+                001 / PRODUCT
+              </span>
+              <h3>SpendWise</h3>
+              <p>Personal finance application.</p>
+            </article>
+
+            <article className={styles.project}>
+              <span className={styles.annotation}>
+                002 / IN DEVELOPMENT
+              </span>
+              <h3>Cognivary</h3>
+              <p>Experimental intelligence system.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="lab" className={styles.chapter}>
+          <p className={styles.annotation}>04 / UNKNOWN</p>
+          <h2>The laboratory.</h2>
+          <p>Computational experiments — in development.</p>
+        </section>
+
+        <section id="process" className={styles.chapter}>
+          <p className={styles.annotation}>05 / PROCESS</p>
+          <h2>Continuously building.</h2>
+          <p>Learning and development timeline — coming later.</p>
+        </section>
+
+        <section id="contact" className={styles.chapter}>
+          <p className={styles.annotation}>06 / INFINITE</p>
+          <h2>Connect.</h2>
           <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            className={styles.explore}
+            href="https://github.com/iRachitKaushik"
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            GITHUB <span aria-hidden="true">↗</span>
           </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        </section>
       </main>
+
+      <footer className={styles.footer}>
+        <span>RK / THE FOLD</span>
+        <a href="#threshold">BACK TO TOP ↑</a>
+      </footer>
     </div>
   );
 }
