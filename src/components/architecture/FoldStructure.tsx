@@ -1,8 +1,7 @@
+import { generateFoldLayers } from "@/lib/fold-geometry";
+
 export default function FoldStructure() {
-  const layers = Array.from({ length: 18 }, (_, index) => ({
-    scale: Math.pow(0.88, index),
-    rotation: index * 12 - 24,
-  })).reverse();
+  const layers = generateFoldLayers();
 
   return (
     <svg
