@@ -1,0 +1,136 @@
+:root {
+  /* ========================================
+     TITANIUM — COLOR SYSTEM
+     ======================================== */
+
+  --color-void: #08090b;
+  --color-graphite: #25282d;
+  --color-titanium: #747a82;
+  --color-silver: #c4cad1;
+  --color-frost: #f5f7fa;
+
+  /* Contextual accents */
+
+  --color-spectral: #81a1c1;
+  --color-signal: #b9f5da;
+  --color-warning: #e5c07b;
+  --color-error: #e06c75;
+
+  /* Semantic colors */
+
+  --background: var(--color-void);
+  --foreground: var(--color-frost);
+
+  --surface-primary: var(--color-void);
+  --surface-secondary: var(--color-graphite);
+
+  --text-primary: var(--color-frost);
+  --text-secondary: var(--color-silver);
+  --text-muted: #9299a2;
+
+  --border-subtle: rgba(196, 202, 209, 0.12);
+  --border-active: rgba(196, 202, 209, 0.35);
+
+  --accent: var(--color-spectral);
+  --focus-ring: var(--color-spectral);
+
+  /* ========================================
+     TYPOGRAPHY
+     ======================================== */
+
+  --font-system-mono:
+    "SFMono-Regular",
+    "SF Mono",
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+
+  --font-primary: var(--font-system-mono);
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+
+  --text-heading: clamp(2rem, 6vw, 6rem);
+  --text-display: clamp(3rem, 12vw, 11.25rem);
+
+  --tracking-tight: -0.06em;
+  --tracking-normal: -0.02em;
+  --tracking-wide: 0.08em;
+
+  --leading-tight: 1;
+  --leading-normal: 1.6;
+
+  /* ========================================
+     SPACING — 4PX FOUNDATION
+     ======================================== */
+
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* ========================================
+     LAYOUT
+     ======================================== */
+
+  --layout-columns: 12;
+  --layout-max-width: 1920px;
+  --content-max-width: 76ch;
+
+  --page-gutter: clamp(20px, 5vw, 96px);
+  --grid-gap: clamp(12px, 2vw, 32px);
+
+  --section-spacing: clamp(80px, 12vw, 240px);
+
+  /* ========================================
+     GEOMETRY
+     ======================================== */
+
+  --radius-none: 0;
+  --radius-small: 2px;
+  --radius-medium: 6px;
+  --radius-large: 12px;
+  --radius-full: 9999px;
+
+  --border-width: 1px;
+
+  /* ========================================
+     MOTION
+     ======================================== */
+
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 600ms;
+  --duration-cinematic: 1200ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinematic: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ========================================
+     LAYERING
+     ======================================== */
+
+  --z-background: 0;
+  --z-scene: 10;
+  --z-content: 20;
+  --z-navigation: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-cursor: 400;
+  --z-initialization: 1000;
+}
