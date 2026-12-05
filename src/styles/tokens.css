@@ -46,7 +46,9 @@
     Consolas,
     monospace;
 
-  --font-primary: var(--font-system-mono);
+  --font-primary: var(--font-geist-mono, var(--font-system-mono));
+
+  --font-technical: var(--font-system-mono);
 
   --text-xs: 0.6875rem;
   --text-sm: 0.8125rem;
