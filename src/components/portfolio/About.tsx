@@ -5,7 +5,7 @@ export default function About() {
   return (
     <ScrollReveal>
     <section
-      id="about"
+      id="about" tabIndex={-1}
       className={styles.section}
       aria-labelledby="about-title"
     >

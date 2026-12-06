@@ -16,7 +16,7 @@ for (const viewport of viewports) {
     async ({ page }) => {
       await page.setViewportSize(viewport);
 
-      await page.goto("/prototype/gyros");
+      await page.goto("/");
 
       await expect(
         page.getByRole("heading", {
@@ -53,7 +53,7 @@ test("mobile navigation opens Contact", async ({ page }) => {
     height: 844,
   });
 
-  await page.goto("/prototype/gyros");
+  await page.goto("/");
 
   const nav = page.getByRole("navigation", {
     name: "Portfolio navigation",
@@ -80,7 +80,7 @@ test("project overlay stays on the same page", async ({ page }) => {
     height: 844,
   });
 
-  await page.goto("/prototype/gyros");
+  await page.goto("/");
 
   const project = page.locator("#work")
     .getByRole("button", { name: /SpendWise/ });

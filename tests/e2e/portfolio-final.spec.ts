@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const route = "/prototype/gyros";
+const route = "/";
 
 test("portfolio accessibility audit", async ({ page }) => {
   await page.emulateMedia({

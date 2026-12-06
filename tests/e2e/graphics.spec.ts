@@ -6,7 +6,7 @@ test("reduced-motion users receive static architecture", async ({ page }) => {
   await page.goto("/");
 
   await expect(
-    page.getByTestId("fold-static")
+    page.locator('[data-render-state="fallback"] svg').first()
   ).toBeVisible();
 
   await expect(page.locator("canvas")).toHaveCount(0);

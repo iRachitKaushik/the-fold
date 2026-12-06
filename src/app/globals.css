@@ -150,3 +150,25 @@ video {
     pointer-events: none;
   }
 }
+
+
+/* Accessible keyboard navigation */
+
+.portfolio-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 120;
+  padding: 14px 20px;
+  background: #fff;
+  color: #000;
+  font-size: 14px;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.portfolio-skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid #aaa;
+  outline-offset: 4px;
+}

@@ -44,7 +44,7 @@ export default function ScrollReveal({
               lines,
               {
                 yPercent: 115,
-                opacity: 0.15,
+                opacity: 1,
               },
               {
                 yPercent: 0,
@@ -99,7 +99,7 @@ export default function ScrollReveal({
               element,
               {
                 y: 65,
-                opacity: 0.15,
+                opacity: 1,
               },
               {
                 y: 0,
