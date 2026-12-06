@@ -1,0 +1,745 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #08090B;
+  color: #F5F7FA;
+  font-family: var(--font-technical, monospace);
+}
+
+.header {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 4vw;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.header a {
+  color: #C4CAD1;
+  text-decoration: none;
+}
+
+.chapter {
+  position: absolute;
+  top: 17%;
+  left: 4vw;
+  color: #9299A2;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.art {
+  position: absolute;
+  z-index: 0;
+  inset: 5% -4% 5% 24%;
+}
+
+.staticArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.identity {
+  position: absolute;
+  z-index: 2;
+  bottom: 15%;
+  left: 4vw;
+  pointer-events: none;
+}
+
+.identity h1 {
+  font-family: "Bodoni 72", "Didot", Georgia, serif;
+  font-size: clamp(76px, 12vw, 220px);
+  font-weight: 400;
+  line-height: 0.84;
+  letter-spacing: -0.065em;
+  margin: 0;
+}
+
+.identity p {
+  margin: 28px 0 0;
+  font-size: clamp(11px, 1vw, 15px);
+  letter-spacing: 0.12em;
+  color: #C4CAD1;
+  text-transform: uppercase;
+}
+
+.annotation {
+  position: absolute;
+  right: 4vw;
+  bottom: 15%;
+  color: #9299A2;
+  text-align: right;
+  font-size: 10px;
+  line-height: 1.8;
+  pointer-events: none;
+}
+
+.footer {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 4vw;
+  right: 4vw;
+  padding: 20px 0;
+  border-top: 1px solid #25282D;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: #9299A2;
+  letter-spacing: 0.08em;
+}
+
+.footer button {
+  background: transparent;
+  color: #C4CAD1;
+  border: 1px solid #747A82;
+  padding: 10px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer button:hover {
+  color: #F5F7FA;
+  border-color: #F5F7FA;
+}
+
+.footer button:focus-visible,
+.header a:focus-visible {
+  outline: 2px solid #81A1C1;
+  outline-offset: 5px;
+}
+
+@media (max-width: 767px) {
+  .header {
+    padding: 22px 6vw;
+    font-size: 9px;
+  }
+
+  .chapter {
+    top: 14%;
+    left: 6vw;
+    font-size: 10px;
+  }
+
+  .art {
+    inset: 12% 0 28% 0;
+  }
+
+  .identity {
+    left: 6vw;
+    bottom: 15%;
+  }
+
+  .identity h1 {
+    font-size: clamp(58px, 16vw, 112px);
+  }
+
+  .identity p {
+    margin-top: 20px;
+    font-size: 10px;
+  }
+
+  .annotation {
+    display: none;
+  }
+
+  .footer {
+    left: 6vw;
+    right: 6vw;
+    font-size: 8px;
+    gap: 12px;
+  }
+}
+
+/* ========================================
+   THE FOLD / CINEMATIC EDITION
+   ======================================== */
+
+.identity h1 {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(78px, 12.3vw, 220px);
+  letter-spacing: 0.008em;
+  line-height: 0.83;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.identity p {
+  margin-top: 30px;
+  letter-spacing: 0.20em;
+}
+
+.art {
+  inset: 2% -4% 4% 17%;
+}
+
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #08090B 0%,
+    transparent 35%
+  );
+}
+
+.staticArt {
+  filter: brightness(1.5);
+}
+
+.chapter {
+  letter-spacing: 0.2em;
+}
+
+.page {
+  min-height: max(100svh, 480px);
+}
+
+/* Cinematic loading sequence */
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #08090B;
+  color: #F5F7FA;
+  pointer-events: none;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 650ms;
+}
+
+.boot[data-done="true"],
+.page:focus-within .boot {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.bootTop,
+.bootBottom {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #9299A2;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  white-space: nowrap;
+}
+
+.bootTop {
+  top: 5vh;
+}
+
+.bootBottom {
+  bottom: 5vh;
+}
+
+.bootCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bootSymbol {
+  width: 100px;
+  height: 100px;
+  color: #C4CAD1;
+  animation: bootRotate 6s linear infinite;
+}
+
+.bootWordmark {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(40px, 7vw, 92px);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  margin-top: 18px;
+}
+
+.bootTrack {
+  position: relative;
+  width: 180px;
+  height: 1px;
+  overflow: hidden;
+  background: #25282D;
+  margin: 24px 0 16px;
+}
+
+.bootTrack span {
+  position: absolute;
+  width: 45%;
+  height: 100%;
+  background: #F5F7FA;
+  animation: bootScan 1s ease-in-out infinite;
+}
+
+.bootStatus {
+  color: #C4CAD1;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+}
+
+.page:has(.boot[data-done="true"]) .identity {
+  animation: identityReveal 1s
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes bootRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bootScan {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(240%);
+  }
+}
+
+@keyframes identityReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    min-height: max(100svh, 540px);
+  }
+
+  .identity h1 {
+    font-size: clamp(58px, 15.5vw, 112px);
+    letter-spacing: 0.008em;
+    line-height: 0.9;
+  }
+
+  .identity p {
+    letter-spacing: 0.12em;
+    margin-top: 20px;
+  }
+
+  .art {
+    inset: 10% -8% 28% -8%;
+  }
+
+  .art::after {
+    background: none;
+  }
+
+  .bootSymbol {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot {
+    display: none;
+  }
+
+  .page:has(.boot[data-done="true"]) .identity {
+    animation: none;
+  }
+}
+
+/* PROTOTYPE 03 / THE SIGNAL */
+
+.page {
+  background: radial-gradient(
+    ellipse at 52% 45%,
+    #1A1E24 0%,
+    #0D0F12 32%,
+    #08090B 70%
+  );
+}
+
+.art {
+  inset: 4% 5% 7%;
+}
+
+.art::after {
+  background: none;
+}
+
+.staticArt {
+  filter: none;
+}
+
+.identity {
+  position: absolute;
+  inset: 0;
+}
+
+.identity h1 {
+  position: absolute;
+  inset: 0;
+  font-size: clamp(66px, min(13vw, 24vh), 220px);
+  letter-spacing: 0.012em;
+  line-height: 0.85;
+  font-weight: 500;
+}
+
+.identity h1 span {
+  position: absolute;
+  display: block;
+  text-shadow: 0 2px 20px rgba(8, 9, 11, 0.3);
+}
+
+.identity h1 span:first-child {
+  top: 19%;
+  left: 4vw;
+}
+
+.identity h1 span:last-child {
+  right: 4vw;
+  bottom: 15%;
+}
+
+.identity p {
+  position: absolute;
+  left: 4vw;
+  bottom: 15%;
+  margin: 0;
+  letter-spacing: 0.18em;
+}
+
+.chapter {
+  top: 12%;
+}
+
+.annotation {
+  top: 15%;
+  bottom: auto;
+}
+
+.header {
+  padding-top: 30px;
+}
+
+.footer {
+  border-color: rgba(196, 202, 209, 0.16);
+}
+
+@media (max-width: 900px) {
+  .art {
+    inset: 9% 0 31%;
+  }
+
+  .identity h1 {
+    inset: auto 6vw 19%;
+    font-size: clamp(56px, 15vw, 112px);
+    line-height: 0.9;
+    letter-spacing: 0.012em;
+  }
+
+  .identity h1 span {
+    position: static;
+  }
+
+  .identity p {
+    left: 6vw;
+    bottom: 13%;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .annotation {
+    display: none;
+  }
+
+  .chapter {
+    top: 12%;
+    left: 6vw;
+  }
+}
+
+/* SINGULARITY / FORM 003 */
+
+.page {
+  background: #000000;
+}
+
+.art {
+  inset: 0 -5% 5% 10%;
+}
+
+.art::after {
+  background: linear-gradient(
+    90deg,
+    #000000 0%,
+    transparent 30%
+  );
+}
+
+.identity h1 {
+  letter-spacing: 0.012em;
+  line-height: 0.91;
+}
+
+.annotation {
+  color: #C4CAD1;
+}
+
+.boot {
+  background: #000000;
+}
+
+.bootSymbol {
+  color: #FF6B16;
+}
+
+.bootTrack span {
+  background: #FF8A32;
+}
+
+@media (max-width: 767px) {
+  .art {
+    inset: 8% -4% 28% -4%;
+  }
+
+  .art::after {
+    background: none;
+  }
+
+  .identity h1 {
+    letter-spacing: 0.012em;
+  }
+}
+
+/* GENESIS / FORM 005 */
+
+.page {
+  background: #000;
+}
+
+.art {
+  inset: 3% 0 5% 22%;
+}
+
+.art::after {
+  background: linear-gradient(
+    90deg,
+    #000 0%,
+    transparent 25%
+  );
+}
+
+.identity h1 {
+  letter-spacing: 0.015em;
+}
+
+.bootSymbol {
+  color: #C4CAD1;
+}
+
+.bootTrack span {
+  background: #F5F7FA;
+}
+
+@media (max-width: 767px) {
+  .art {
+    inset: 7% 0 28% 0;
+  }
+
+  .art::after {
+    background: none;
+  }
+}
+
+/* GENESIS — Center alignment */
+
+.art {
+  inset: 4% 8% 7% 8%;
+  transform: none;
+}
+
+.art::after {
+  background: none;
+}
+
+@media (max-width: 767px) {
+  .art {
+    inset: 10% 2% 28% 2%;
+  }
+}
+
+/* GENESIS — Precise composition */
+
+.art {
+  position: absolute;
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: 34%;
+  height: 76%;
+  transform: translate(-50%, -50%);
+}
+
+.art::after {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .art {
+    top: 38%;
+    left: 50%;
+    width: 90%;
+    height: 55%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* =====================================
+   GENESIS V2 — CINEMATIC EXPERIENCE
+   ===================================== */
+
+.scrollStage {
+  position: relative;
+  height: 210svh;
+  --fold-progress: 0;
+  background: #000;
+}
+
+.scrollStage .page {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+}
+
+.scrollStage .art {
+  position: absolute;
+  inset: auto;
+  left: 50%;
+  top: 42%;
+  width: 62%;
+  height: 62%;
+  transform: translate(-50%, -50%);
+}
+
+.scrollStage .art::after {
+  display: none;
+}
+
+.scrollStage .identity {
+  opacity: clamp(
+    0,
+    calc(1 - var(--fold-progress) * 1.5),
+    1
+  );
+}
+
+.scrollStage .page:has(.boot[data-done="true"]) .identity {
+  animation-fill-mode: backwards;
+}
+
+.scrollStage .page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #C4CAD1;
+  transform-origin: left;
+  transform: scaleX(var(--fold-progress));
+  z-index: 5;
+  pointer-events: none;
+}
+
+.nextChapter {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10vw;
+  background: #000;
+  color: #F5F7FA;
+}
+
+.nextChapter span {
+  color: #9299A2;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.nextChapter h2 {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(58px, 11vw, 160px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: 0.015em;
+  margin: 36px 0;
+}
+
+.nextChapter p {
+  max-width: 460px;
+  color: #C4CAD1;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 767px) {
+  .scrollStage {
+    height: calc(max(100svh, 540px) + 100svh);
+  }
+
+  .scrollStage .page {
+    height: max(100svh, 540px);
+  }
+
+  .scrollStage .art {
+    top: 39%;
+    left: 50%;
+    width: 95%;
+    height: 48%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollStage {
+    height: auto;
+  }
+
+  .scrollStage .page {
+    position: relative;
+  }
+
+  .scrollStage .identity {
+    opacity: 1;
+    animation: none;
+  }
+
+  .scrollStage .page::before {
+    display: none;
+  }
+}

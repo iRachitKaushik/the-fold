@@ -1,0 +1,274 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 30px 5vw;
+  border: 0;
+  box-sizing: border-box;
+  background: #000;
+  color: #eee;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.overlay[open] {
+  animation: overlay-enter 650ms
+    cubic-bezier(.22,1,.36,1) both;
+}
+
+.overlay::backdrop {
+  background: #000;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000;
+  border-bottom: 1px solid #333;
+  padding-block: 20px;
+  font: 11px monospace;
+  letter-spacing: .12em;
+}
+
+.header button,
+.footer button {
+  background: transparent;
+  border: 0;
+  color: #eee;
+  cursor: pointer;
+  padding: 12px;
+  font: 11px monospace;
+  letter-spacing: .1em;
+}
+
+.header button:hover,
+.footer button:hover {
+  background: #181818;
+}
+
+.header button:focus-visible,
+.footer button:focus-visible {
+  outline: 1px solid #eee;
+}
+
+.hero {
+  padding-block: clamp(80px, 13vw, 190px);
+}
+
+.hero > * {
+  animation: text-enter 900ms
+    cubic-bezier(.22,1,.36,1) both;
+}
+
+.hero > :nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.hero > :nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.hero > :nth-child(4) {
+  animation-delay: 360ms;
+}
+
+.hero span {
+  color: #999;
+  font: 11px monospace;
+  letter-spacing: .14em;
+}
+
+.hero h2,
+.privateProject h2 {
+  font: 400 clamp(46px, 10vw, 150px)/1.05 Georgia, serif;
+  letter-spacing: -.055em;
+  margin: 30px 0;
+  overflow-wrap: anywhere;
+}
+
+.hero p {
+  color: #bbb;
+  font-size: clamp(18px, 2.5vw, 32px);
+  margin-bottom: 30px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  padding-block: clamp(45px, 7vw, 100px);
+  border-top: 1px solid #292929;
+}
+
+.detail h3 {
+  color: #999;
+  font: 11px monospace;
+  letter-spacing: .12em;
+}
+
+.detail p {
+  color: #ccc;
+  font-size: clamp(18px, 2vw, 27px);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.privateProject {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.privateProject p {
+  color: #999;
+  font: 13px monospace;
+  letter-spacing: .12em;
+}
+
+.footer {
+  border-top: 1px solid #333;
+  padding-block: 40px;
+}
+
+@keyframes overlay-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes text-enter {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .detail {
+    animation: text-enter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 85%;
+  }
+}
+
+@media (max-width: 640px) {
+  .overlay {
+    padding: 16px 24px;
+  }
+
+  .detail {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .header {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay[open],
+  .hero > *,
+  .detail {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.actions {
+  margin-top: 36px;
+}
+
+.liveLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  border: 1px solid #ddd;
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  font: 11px monospace;
+  letter-spacing: .12em;
+  transition:
+    background 300ms ease,
+    color 300ms ease,
+    transform 300ms ease;
+}
+
+.liveLink:hover {
+  background: #fff;
+  color: #000;
+  transform: translateY(-3px);
+}
+
+.liveLink:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liveLink {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Adaptive layout v1 */
+
+@media (max-width: 760px) {
+  .overlay {
+    height: 100dvh;
+    padding: 16px 24px;
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+
+  .header button,
+  .footer button,
+  .liveLink {
+    min-height: 44px;
+  }
+
+  .hero {
+    padding-block: 65px;
+  }
+
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .detail p {
+    font-size: 17px;
+  }
+}
+
+/* Refined typography hierarchy */
+
+.hero h2,
+.privateProject h2 {
+  font-size: clamp(38px, 6.5vw, 96px);
+}

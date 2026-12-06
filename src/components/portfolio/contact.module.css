@@ -1,0 +1,198 @@
+.section {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #000;
+  color: #eee;
+  padding: clamp(64px, 9vw, 140px) 4vw 32px;
+}
+
+.index {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #333;
+  color: #999;
+  font: 10px monospace;
+  letter-spacing: .12em;
+}
+
+.statement {
+  padding-block: clamp(70px, 10vw, 160px);
+}
+
+.statement > p {
+  color: #999;
+  font: 10px monospace;
+  letter-spacing: .18em;
+  margin-bottom: 28px;
+}
+
+.statement h2 {
+  font: 400 clamp(36px, 7.3vw, 115px)/1.08 Georgia, serif;
+  letter-spacing: -.045em;
+  margin: 0;
+}
+
+.statement h2 span {
+  color: #858585;
+}
+
+.links {
+  border-top: 1px solid #333;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 0;
+  color: #bbb;
+  text-decoration: none;
+  border-bottom: 1px solid #333;
+  font-size: clamp(26px, 3.5vw, 52px);
+  letter-spacing: -.035em;
+  transition:
+    color 300ms ease,
+    padding 450ms cubic-bezier(.22,1,.36,1);
+}
+
+.link:hover,
+.link:focus-visible {
+  color: #fff;
+  padding-inline: 14px;
+}
+
+.link span:last-child {
+  font-size: 28px;
+  transition: transform 400ms
+    cubic-bezier(.22,1,.36,1);
+}
+
+.link:hover span:last-child {
+  transform: translate(5px, -5px);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 32px;
+  margin-top: 100px;
+  border-top: 1px solid #333;
+  font: 10px monospace;
+  letter-spacing: .1em;
+}
+
+.footer p {
+  color: #ddd;
+  margin: 0 0 10px;
+}
+
+.footer span {
+  color: #999;
+}
+
+.footer button {
+  border: 0;
+  background: transparent;
+  padding: 14px 0;
+  color: #bbb;
+  font: inherit;
+  cursor: pointer;
+  transition: color 250ms ease;
+}
+
+.footer button:hover {
+  color: #fff;
+}
+
+.link:focus-visible,
+.footer button:focus-visible {
+  outline: 1px solid #ddd;
+  outline-offset: 5px;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 64px 24px 24px;
+  }
+
+  .index {
+    font-size: 9px;
+    letter-spacing: .05em;
+  }
+
+  .statement {
+    padding-block: 80px;
+  }
+
+  .footer {
+    margin-top: 70px;
+    align-items: flex-start;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .link span:last-child,
+  .footer button {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Adaptive layout v1 */
+
+@media (max-width: 760px) {
+  .section {
+    min-height: 100svh;
+    padding: 70px 24px 30px;
+  }
+
+  .statement h2 {
+    font-size: clamp(32px, 8.5vw, 64px);
+    overflow-wrap: break-word;
+  }
+
+  .link {
+    min-height: 64px;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    row-gap: 24px;
+    margin-top: 60px;
+  }
+
+  .footer button {
+    min-height: 44px;
+  }
+}
+
+/* Refined typography hierarchy */
+
+.statement h2 {
+  font-size: clamp(24px, 2.8vw, 42px);
+  line-height: 1.12;
+}
+
+.statement {
+  padding-block: clamp(48px, 6vw, 90px);
+}
+
+.link {
+  font-size: clamp(22px, 2.6vw, 36px);
+  padding-block: 26px;
+}
+
+.footer {
+  margin-top: 60px;
+  padding-bottom: 70px;
+}
