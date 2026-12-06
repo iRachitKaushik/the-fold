@@ -798,15 +798,41 @@ function Sculpture({
   );
 }
 
+
+function GraphicsReady({
+  onReady,
+}: {
+  onReady: () => void;
+}) {
+  const frames = useRef(0);
+
+  useFrame(() => {
+    if (frames.current >= 2) return;
+
+    frames.current += 1;
+
+    if (frames.current === 2) {
+      onReady();
+    }
+  });
+
+  return null;
+}
+
 export default function GyrosScene({
   paused,
+  onReady,
+  onContextReady,
   fallback,
 }: {
   paused: boolean;
+  onReady: () => void;
+  onContextReady: () => void;
   fallback: ReactNode;
 }) {
   return (
     <Canvas
+      onCreated={onContextReady}
       camera={{
         position: [0, 0, 6.4],
         fov: 38,
@@ -821,6 +847,7 @@ export default function GyrosScene({
       }}
     >
       <Sculpture paused={paused} />
+      <GraphicsReady onReady={onReady} />
     </Canvas>
   );
 }

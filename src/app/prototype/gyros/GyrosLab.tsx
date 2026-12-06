@@ -1,15 +1,22 @@
 "use client";
 
+import useRenderActivity from "@/components/motion/useRenderActivity";
+
 import dynamic from "next/dynamic";
 
 import {
   Component,
+  useCallback,
+  useEffect,
   useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
 
+import Initialization from "./Initialization";
+import usePortfolioScrollReset from "./usePortfolioScrollReset";
 import styles from "./gyros.module.css";
+import boot from "./initialization.module.css";
 
 const GyrosScene = dynamic(
   () => import("./GyrosScene"),
@@ -20,6 +27,7 @@ class GraphicsBoundary extends Component<
   {
     children: ReactNode;
     fallback: ReactNode;
+    onFailure: () => void;
   },
   { failed: boolean }
 > {
@@ -27,6 +35,10 @@ class GraphicsBoundary extends Component<
 
   static getDerivedStateFromError() {
     return { failed: true };
+  }
+
+  componentDidCatch() {
+    this.props.onFailure();
   }
 
   render() {
@@ -60,7 +72,16 @@ export default function GyrosLab({
 }: {
   fallback: ReactNode;
 }) {
+  usePortfolioScrollReset();
+
+  const { ref: stageRef, active: renderActive } =
+    useRenderActivity();
+
   const [paused, setPaused] = useState(false);
+  const [contextReady, setContextReady] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [skipped, setSkipped] = useState(false);
 
   const reduced = useSyncExternalStore(
     subscribe,
@@ -68,28 +89,109 @@ export default function GyrosLab({
     serverSnapshot
   );
 
+  const onContextReady = useCallback(() => {
+    setContextReady(true);
+  }, []);
+
+  const onReady = useCallback(() => {
+    setReady(true);
+  }, []);
+
+  const onFailure = useCallback(() => {
+    setFailed(true);
+  }, []);
+
+  useEffect(() => {
+    if (reduced || ready || failed) return;
+
+    const deadline = window.setTimeout(
+      onFailure,
+      6500
+    );
+
+    return () => {
+      window.clearTimeout(deadline);
+    };
+  }, [reduced, ready, failed, onFailure]);
+
+  const target = ready || failed
+    ? 100
+    : contextReady
+      ? 65
+      : 20;
+
+  const skip = useCallback(() => {
+    setSkipped(true);
+
+    requestAnimationFrame(() => {
+      document
+        .querySelector<HTMLElement>(
+          "[data-gyros-screen] h1"
+        )
+        ?.focus();
+    });
+  }, []);
+
   return (
     <>
-      <div className={styles.stage} aria-hidden="true">
-        {reduced ? fallback : (
-          <GraphicsBoundary fallback={fallback}>
+      <Initialization
+        target={target}
+        reduced={reduced}
+        skipped={skipped}
+        failed={failed}
+        onSkip={skip}
+      />
+
+      <div
+        ref={stageRef}
+        data-render-state={
+          reduced || failed
+            ? "fallback"
+            : !ready
+              ? "initializing"
+              : paused
+                ? "paused"
+                : renderActive
+                  ? "active"
+                  : "suspended"
+        }
+        className={`${styles.stage} ${boot.stage}`}
+        aria-hidden="true"
+      >
+        {reduced || failed ? fallback : (
+          <GraphicsBoundary
+            fallback={fallback}
+            onFailure={onFailure}
+          >
             <GyrosScene
-              paused={paused}
+              paused={paused || (ready && !renderActive)}
               fallback={fallback}
+              onReady={onReady}
+              onContextReady={onContextReady}
             />
           </GraphicsBoundary>
+        )}
+
+        {skipped && !ready && !failed && !reduced && (
+          <div className={boot.pendingFallback}>
+            {fallback}
+          </div>
         )}
       </div>
 
       <footer className={styles.footer}>
-        <span>SCROLL / HORIZON → PULSAR → CHAOS</span>
+        <span>
+          SCROLL TO EXPLORE ↓
+        </span>
 
-        {!reduced && (
+        {!reduced && !failed && ready && (
           <button
             type="button"
             onClick={() => setPaused(v => !v)}
           >
-            {paused ? "RESUME MOTION" : "PAUSE MOTION"}
+            {paused
+              ? "RESUME MOTION"
+              : "PAUSE MOTION"}
           </button>
         )}
       </footer>

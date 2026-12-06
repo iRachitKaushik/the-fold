@@ -1,0 +1,73 @@
+.root :global([data-title-line]) {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .12em;
+  margin-bottom: -.12em;
+  color: inherit;
+}
+
+.root :global([data-title-line="muted"]) {
+  color: #858585;
+}
+
+.root :global([data-title-inner]) {
+  display: block;
+  color: inherit;
+  transform-origin: left bottom;
+}
+
+.root :global([data-reveal-index]) {
+  position: relative;
+  --section-line: 0;
+}
+
+.root :global([data-reveal-index])::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: #ddd;
+  transform: scaleX(var(--section-line));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.root :global([data-reveal]) {
+  transform-origin: left center;
+}
+
+/* Keep keyboard navigation fully visible */
+
+.root :global([data-reveal]:focus),
+.root :global([data-reveal]:focus-within),
+.root :global([data-title-inner]) {
+  backface-visibility: hidden;
+}
+
+.root :global([data-reveal]:focus),
+.root :global([data-reveal]:focus-within) {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.root :global([data-reveal-image]:focus-visible) {
+  clip-path: none !important;
+}
+
+.root :global([data-reveal-title]:focus)
+:global([data-title-inner]) {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root :global([data-reveal]),
+  .root :global([data-title-inner]),
+  .root :global([data-reveal-image]) {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

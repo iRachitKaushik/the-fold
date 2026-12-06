@@ -1,0 +1,189 @@
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(24px, 5vw, 72px);
+  background: #000;
+  color: #f1f1f1;
+  font-family: var(--font-geist-mono), monospace;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+
+.boot[data-done="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s 700ms;
+}
+
+.top,
+.metadata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.top span:last-child {
+  color: #8b8b8b;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.status {
+  color: #a0a0a0;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-align: center;
+}
+
+.counter {
+  font-size: clamp(110px, 19vw, 300px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.09em;
+  font-variant-numeric: tabular-nums;
+  padding-right: 0.09em;
+}
+
+.total {
+  color: #888;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.bottom {
+  display: grid;
+  gap: 18px;
+}
+
+.track {
+  width: 100%;
+  height: 1px;
+  background: #262626;
+  overflow: hidden;
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  background: #e4e7eb;
+}
+
+.metadata {
+  color: #999;
+}
+
+.metadata button {
+  border: 0;
+  padding: 12px 0 12px 12px;
+  background: transparent;
+  color: #eee;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.metadata button:hover {
+  color: #fff;
+}
+
+.metadata button:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 5px;
+}
+
+.stage {
+  position: relative;
+}
+
+.pendingFallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .top,
+  .metadata {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  .counter {
+    font-size: clamp(100px, 25vw, 170px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot {
+    display: none;
+    transition: none;
+  }
+}
+
+
+/* Personal portfolio identity */
+
+.top {
+  justify-content: center;
+  text-align: center;
+}
+
+.top span:only-child {
+  color: #e4e4e4;
+  font-size: clamp(10px, 1vw, 13px);
+  letter-spacing: 0.16em;
+}
+
+.metadata {
+  justify-content: flex-end;
+}
+
+
+/* Adaptive layout v1 */
+
+@media (max-width: 760px) {
+  .boot {
+    padding-top: max(24px, env(safe-area-inset-top));
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+
+  .counter {
+    font-size: min(25vw, 170px);
+  }
+
+  .top span:only-child {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .metadata button {
+    min-height: 44px;
+  }
+}
+
+@media (max-height: 480px) {
+  .counter {
+    font-size: min(24svh, 160px);
+  }
+}

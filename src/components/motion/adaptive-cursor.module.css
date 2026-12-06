@@ -1,0 +1,93 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 85;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.025);
+  transform: translate(-50%, -50%);
+  transition:
+    width 400ms cubic-bezier(.22,1,.36,1),
+    height 400ms cubic-bezier(.22,1,.36,1),
+    background 300ms ease,
+    border-color 300ms ease,
+    transform 200ms ease;
+}
+
+.ring span {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.cursor[data-mode="link"] .ring,
+.cursor[data-mode="expand"] .ring,
+.cursor[data-mode="action"] .ring {
+  width: 48px;
+  height: 48px;
+  background: rgba(0,0,0,.75);
+}
+
+.cursor[data-mode="project"] .ring {
+  width: 72px;
+  height: 72px;
+  background: rgba(0,0,0,.88);
+  border-color: #eee;
+}
+
+.view {
+  font: 10px monospace;
+  letter-spacing: .13em;
+}
+
+.link,
+.expand {
+  font-size: 20px;
+}
+
+.cursor[data-mode="project"] .view,
+.cursor[data-mode="link"] .link,
+.cursor[data-mode="expand"] .expand {
+  opacity: 1;
+}
+
+.cursor[data-pressed="true"] .ring {
+  transform: translate(-50%, -50%) scale(.82);
+}
+
+/* Never obstruct loading or project overlays. */
+
+:global(body:has(dialog[open])) .cursor,
+:global(body:has(
+  [data-testid="fold-initialization"][data-done="false"]
+)) .cursor {
+  opacity: 0;
+}
+
+@media (hover: none), (pointer: coarse),
+       (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none;
+  }
+}

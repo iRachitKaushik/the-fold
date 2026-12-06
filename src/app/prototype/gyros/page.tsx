@@ -1,7 +1,56 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import AdaptiveCursor from "@/components/motion/AdaptiveCursor";
+import SmoothScroll from "@/components/motion/SmoothScroll";
+import Navigation from "@/components/portfolio/Navigation";
+import Contact from "@/components/portfolio/Contact";
+import Learning from "@/components/portfolio/Learning";
+import SelectedWorks from "@/components/portfolio/SelectedWorks";
+import About from "@/components/portfolio/About";
+import IndiaClock from "./IndiaClock";
 import GyrosLab from "./GyrosLab";
 import { generateEventHorizon } from "./eventHorizon";
 import styles from "./gyros.module.css";
+
+
+export const metadata: Metadata = {
+  metadataBase: new URL(
+    "https://rachitkaushik.engineer"
+  ),
+
+  title: {
+    absolute: "Rachit Kaushik - Independent Builder",
+  },
+  description:
+    "Aspiring AI engineer and independent builder from India. Exploring artificial intelligence, software engineering and product development.",
+
+  authors: [{ name: "Rachit Kaushik" }],
+  creator: "Rachit Kaushik",
+
+  robots: {
+    index: false,
+    follow: false,
+  },
+
+  alternates: {
+    canonical: null,
+  },
+
+  openGraph: {
+    title: "Rachit Kaushik - Independent Builder",
+    description:
+      "Exploring intelligence, engineering and meaningful technology.",
+    type: "website",
+    locale: "en_IN",
+    siteName: "Rachit Kaushik",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Rachit Kaushik - Independent Builder",
+    description:
+      "Aspiring AI Engineer | Independent Builder",
+  },
+};
 
 function StaticHorizon() {
   const data = generateEventHorizon(3200);
@@ -39,8 +88,10 @@ function StaticHorizon() {
 
 export default function GyrosPage() {
   return (
+    <>
     <div
       className={styles.scrollTrack}
+      id="home"
       data-gyros-track
     >
       <main
@@ -48,17 +99,39 @@ export default function GyrosPage() {
         data-gyros-screen
       >
       <header className={styles.header}>
-        <span>THE FOLD / RESEARCH</span>
-        <Link href="/">RETURN ↗</Link>
+        <span>RK.</span>
       </header>
 
-      <div className={styles.heading}>
-        <h1>HORIZON.</h1>
-        <p>BEYOND THE VISIBLE</p>
+      <div
+        className={`${styles.heading} ${styles.identityHeading}`}
+      >
+        <h1 tabIndex={-1}>Rachit Kaushik</h1>
+
+        <div className={styles.identityDetails}>
+          <p className={styles.location}>
+            <IndiaClock />
+          </p>
+
+          <p className={styles.degree}>
+            B.Tech CSE (AI &amp; ML)
+          </p>
+
+          <p className={styles.profession}>
+            Aspiring AI Engineer
+          </p>
+        </div>
       </div>
 
       <GyrosLab fallback={<StaticHorizon />} />
     </main>
     </div>
+    <About />
+    <SelectedWorks />
+    <Learning />
+    <Contact />
+    <Navigation />
+    <SmoothScroll />
+    <AdaptiveCursor />
+    </>
   );
 }
