@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import Portfolio, {
   metadata as portfolioMetadata,
-} from "./prototype/gyros/page";
+} from "./_prototype/gyros/page";
 
 export const metadata: Metadata = {
   ...portfolioMetadata,

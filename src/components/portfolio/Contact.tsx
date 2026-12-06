@@ -5,7 +5,7 @@ import { scrollToSection } from "@/components/motion/SmoothScroll";
 import { useEffect, useRef } from "react";
 
 import ScrollReveal from "@/components/motion/ScrollReveal";
-import IndiaClock from "@/app/prototype/gyros/IndiaClock";
+import IndiaClock from "@/app/_prototype/gyros/IndiaClock";
 import { contact } from "@/content/portfolioContact";
 import styles from "./contact.module.css";
 

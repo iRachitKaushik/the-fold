@@ -11,12 +11,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Rachit Kaushik — Independent Builder",
+    default: "Rachit Kaushik - Independent Builder",
     template: "%s | Rachit Kaushik",
   },
   description:
     "The independent digital portfolio of Rachit Kaushik.",
-  applicationName: "THE FOLD",
+  applicationName: "Rachit Kaushik",
   authors: [{ name: "Rachit Kaushik" }],
 };
 
