@@ -1,0 +1,181 @@
+.page {
+  min-height: 100svh;
+  background: #000;
+  color: #F5F7FA;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-technical, monospace);
+  padding: 24px clamp(20px, 4vw, 60px);
+}
+
+.header,
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #A4ABB5;
+}
+
+.header a {
+  color: #C4CAD1;
+  text-decoration: none;
+}
+
+.heading {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  margin: 0;
+}
+
+.heading p {
+  margin-top: 12px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #A4ABB5;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+  height: min(70svh, 720px);
+  flex-basis: min(70svh, 720px);
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.stage > div {
+  width: 100%;
+  height: 100%;
+}
+
+.fallback {
+  width: 100%;
+  height: 100%;
+  max-height: 600px;
+}
+
+.footer {
+  padding-top: 18px;
+  border-top: 1px solid #25282D;
+}
+
+.footer button {
+  font: inherit;
+  color: #C4CAD1;
+  border: 1px solid #747A82;
+  background: transparent;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.footer button:focus-visible,
+.header a:focus-visible {
+  outline: 2px solid #81A1C1;
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 20px;
+  }
+
+  .stage {
+    min-height: 300px;
+    height: 60svh;
+    flex-basis: 60svh;
+  }
+
+  .header,
+  .footer {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* GYROS — Living Architecture */
+
+.scrollTrack {
+  position: relative;
+  height: 320svh;
+  background: #000;
+  --gyros-progress: 0;
+}
+
+.scrollTrack .page {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.scrollTrack .stage {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.header,
+.heading,
+.footer {
+  flex-shrink: 0;
+}
+
+.heading {
+  margin-top: 20px;
+}
+
+.heading h1 {
+  font-size: clamp(38px, 4.5vw, 68px);
+}
+
+.footer {
+  position: relative;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #E0E6EF;
+  transform-origin: left;
+  transform: scaleX(var(--gyros-progress));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollTrack {
+    height: auto;
+  }
+
+  .scrollTrack .page {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .scrollTrack .stage {
+    flex: 1 0 55svh;
+    min-height: 280px;
+  }
+
+  .footer::before {
+    display: none;
+  }
+}
