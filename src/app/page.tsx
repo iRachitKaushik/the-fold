@@ -1,4 +1,4 @@
-import FoldStructure from "@/components/architecture/FoldStructure";
+import FoldVisual from "@/components/architecture/FoldVisual";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -57,7 +57,7 @@ export default function Home() {
 
           <div className={styles.architecture}>
             <div className={styles.structure}>
-              <FoldStructure />
+              <FoldVisual />
             </div>
 
             <span className={styles.figureLabel}>
