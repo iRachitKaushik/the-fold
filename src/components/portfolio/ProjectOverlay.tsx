@@ -18,7 +18,7 @@ export default function ProjectOverlay({
     item => item.slug === projectId
   );
 
-  const isPrivate = projectId === "cognivary";
+  const isPrivate = projectId === "mentrith";
 
   useEffect(() => {
     const element = dialog.current;
@@ -100,9 +100,9 @@ export default function ProjectOverlay({
       {isPrivate ? (
         <div className={styles.privateProject}>
           <h2 id="project-overlay-title">
-            Cognivary
+            Mentrith
           </h2>
-          <p>In progress</p>
+          <p>In development</p>
         </div>
       ) : project ? (
         <>

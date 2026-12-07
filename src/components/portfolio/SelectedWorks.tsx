@@ -159,11 +159,11 @@ export default function SelectedWorks() {
 
               <span className={styles.projectText}>
                 <span className={styles.projectName}>
-                  Cognivary
+                  Mentrith
                 </span>
 
                 <span className={styles.projectCategory}>
-                  In progress
+                  In development
                 </span>
               </span>
 
@@ -247,13 +247,13 @@ export default function SelectedWorks() {
           </article>
 
           <article
-            id="cognivary"
+            id="mentrith"
             className={styles.feature}
             data-reveal="text"
           >
             <div className={styles.privateArtwork}>
-              <span>Cognivary</span>
-              <small>In progress</small>
+              <span>Mentrith</span>
+              <small>In development</small>
             </div>
           </article>
         </div>
