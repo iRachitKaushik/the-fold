@@ -37,7 +37,7 @@ test("portfolio has no hydration errors", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("Cognivary remains private", async ({ page }) => {
+test("Mentrith remains private", async ({ page }) => {
   await page.emulateMedia({
     reducedMotion: "reduce",
   });
@@ -45,15 +45,15 @@ test("Cognivary remains private", async ({ page }) => {
   await page.goto(route);
 
   await expect(
-    page.locator("#cognivary")
-  ).toContainText("In progress");
+    page.locator("#mentrith")
+  ).toContainText("In development");
 
   await expect(
-    page.locator("#cognivary").getByRole("link")
+    page.locator("#mentrith").getByRole("link")
   ).toHaveCount(0);
 
   await expect(
-    page.locator("#cognivary").getByRole("button")
+    page.locator("#mentrith").getByRole("button")
   ).toHaveCount(0);
 });
 

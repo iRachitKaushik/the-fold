@@ -64,12 +64,12 @@ test("projects are displayed", async ({ page }) => {
   ).toBeVisible();
 
   await expect(
-    page.locator("#cognivary")
-  ).toContainText("Cognivary");
+    page.locator("#mentrith")
+  ).toContainText("Mentrith");
 
   await expect(
-    page.locator("#cognivary")
-  ).toContainText("In progress");
+    page.locator("#mentrith")
+  ).toContainText("In development");
 });
 
 test("page has no horizontal overflow", async ({ page }) => {
