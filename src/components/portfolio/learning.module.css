@@ -239,7 +239,9 @@
 
 /* Competitive programming */
 .coding {
-  margin-top: clamp(64px, 8vw, 132px);
+  background: #000;
+  color: #eee;
+  padding: clamp(72px, 8vw, 132px) max(24px, 4vw) 24px;
   font-variant-numeric: tabular-nums;
 }
 .codingHeading, .profileLink, .summary, .breakdown button, .chartReadout {
@@ -253,7 +255,7 @@
   padding-bottom: 22px;
   border-bottom: 1px solid #333;
 }
-.codingHeading h3 {
+.codingHeading h2 {
   margin: 0;
   font: 400 clamp(25px, 2.8vw, 42px)/1.15 Georgia, serif;
   letter-spacing: -.04em;
