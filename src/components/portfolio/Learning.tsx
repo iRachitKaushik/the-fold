@@ -326,19 +326,9 @@ type Activity = {
   rating: { recent: typeof savedRounds; peak: number; contests: number } | null;
 };
 
-function Calendar({ data }: { data: Activity | null }) {
+function Calendar({ days }: { days: Day[] }) {
   const { ref, progress } = useChartEntrance();
   const [index, setIndex] = useState<number | null>(null);
-  const days = data?.days;
-  if (!days?.length) {
-    return (
-      <div className={styles.calendar}>
-        <a href="https://github.com/iRachitKaushik" target="_blank" rel="noopener noreferrer">
-          View GitHub activity ↗
-        </a>
-      </div>
-    );
-  }
   const visible = days.slice(days.findIndex(day => new Date(day.date).getUTCDay() === 0));
   const last = visible.length - 1;
   const activeDays = visible.filter(d => d.level > 0).length;
@@ -402,7 +392,13 @@ export function CodingActivity() {
       <p className={styles.note}>
         {data?.rating ? "Latest rated contests" : "Codeforces snapshot"} · LeetCode snapshot 16 Dec 2026
       </p>
-      <Calendar data={data} />
+      {data?.days?.length ? <Calendar days={data.days} /> : (
+        <div className={styles.calendar}>
+          <a href="https://github.com/iRachitKaushik" target="_blank" rel="noopener noreferrer">
+            View GitHub activity ↗
+          </a>
+        </div>
+      )}
     </section>
   );
 }
