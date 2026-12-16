@@ -126,7 +126,6 @@ export default function Contact() {
         </div>
 
         <div className={styles.statement}>
-          <Signature />
           <p data-reveal="text">
             OPEN TO IDEAS AND OPPORTUNITIES
           </p>
@@ -181,23 +180,5 @@ export default function Contact() {
         </footer>
       </section>
     </ScrollReveal>
-  );
-}
-
-function Signature() {
-  const strokes = [
-    [8, 8, 8, 50], [8, 8, 33, 8], [33, 8, 42, 16],
-    [42, 16, 42, 23], [42, 23, 34, 30], [34, 30, 8, 30],
-    [23, 30, 44, 50], [61, 8, 61, 50], [62, 32, 97, 8], [73, 25, 99, 50],
-  ];
-  return (
-    <svg data-reveal="text" aria-hidden="true" width="110" height="60" viewBox="0 0 110 60" fill="#dce5f1">
-      {strokes.map(([x, y, a, b], j) => {
-        const n = Math.ceil(Math.hypot(a - x, b - y) / 3.2);
-        return Array.from({ length: n + 1 }, (_, i) => (
-          <circle key={j + "-" + i} cx={x + (a - x) * i / n} cy={y + (b - y) * i / n} r="1.12" />
-        ));
-      })}
-    </svg>
   );
 }
