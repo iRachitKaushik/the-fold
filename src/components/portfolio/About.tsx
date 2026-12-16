@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { contact } from "@/content/portfolioContact";
-import { scrollToSection } from "@/components/motion/SmoothScroll";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import styles from "./about.module.css";
 import ui from "./learning.module.css";
@@ -49,40 +48,6 @@ function downloadResume() {
   window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-function Console() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [reply, setReply] = useState("Try work, coding, lab, contact or resume.");
-  function run(input: string) {
-    const cmd = input.trim().toLowerCase();
-    if (["home", "coding", "about", "work", "lab", "learning", "contact"].includes(cmd)) {
-      dialog.current?.close();
-      scrollToSection("#" + cmd);
-    } else if (cmd === "resume") downloadResume();
-    else if (cmd === "clear") setReply("");
-    else if (cmd === "fold" || cmd === "rk") setReply("╲    ╱╲    ╱\n ╲  ╱  ╲  ╱\n  ╲╱ RK ╲╱\n\nYou found the fold.");
-    else setReply((cmd === "help" ? "" : "Unknown command. ") + "home · coding · about · work · lab · learning · contact · resume · clear");
-  }
-  return (
-    <>
-      <button type="button" onClick={() => dialog.current?.showModal()}>Open terminal</button>
-      <dialog className={ui.terminal} ref={dialog} aria-label="Portfolio terminal" data-lenis-prevent>
-        <button type="button" onClick={() => dialog.current?.close()}>Close ×</button>
-        <output aria-live="polite">{reply}</output>
-        <form onSubmit={event => {
-          event.preventDefault();
-          const form = event.currentTarget;
-          run(String(new FormData(form).get("command")));
-          form.reset();
-        }}>
-          <label htmlFor="fold-command">rk $</label>
-          <input id="fold-command" name="command" autoComplete="off" placeholder="help" maxLength={48} />
-          <button type="submit">Run</button>
-        </form>
-      </dialog>
-    </>
-  );
-}
-
 export default function About() {
   const [selected, setSelected] = useState(0);
   const focus = skills[selected];
@@ -94,8 +59,8 @@ export default function About() {
         </div>
         <div className={styles.statement}>
           <h2 id="about-title" data-reveal-title>
-            <span data-title-line="normal"><span data-title-inner>I build to understand.</span></span>
-            <span data-title-line="muted"><span data-title-inner>I learn to create.</span></span>
+            <span data-title-line="normal"><span data-title-inner>Software engineering</span></span>
+            <span data-title-line="muted"><span data-title-inner>and applied AI.</span></span>
           </h2>
         </div>
         <div className={styles.details}>
@@ -115,11 +80,10 @@ export default function About() {
             </div>
           </div>
           <div className={styles.description}>
-            <p>I’m Rachit Kaushik, a computer science student in India studying AI and machine learning. I write C++ for contests and build web apps with TypeScript and Python.</p>
-            <p>Right now I’m working on Mentrith. It started with a question from my own practice. If I solve a problem with a hint today, can I solve it on my own next week?</p>
+            <p>I’m Rachit Kaushik, a computer science student in India. I write C++ for contests and build web apps with TypeScript and Python.</p>
+            <p>I’m building Mentrith to answer a question from my own practice. Can I solve a problem on my own a week after using a hint?</p>
             <div className={ui.utility}>
               <button type="button" onClick={downloadResume}>Download résumé (HTML) ↓</button>
-              <Console />
             </div>
           </div>
         </div>
