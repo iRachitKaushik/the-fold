@@ -338,7 +338,7 @@ function Calendar({ days }: { days: Day[] }) {
   });
   const levels = ["No activity", "Low", "Moderate", "High", "Very high"];
   return (
-    <div className={styles.calendar} ref={ref}>
+    <div className={styles.calendar} style={{ minHeight: "clamp(300px, 24vw, 360px)" }} ref={ref}>
       <div className={styles.codingHeading}>
         <a href="https://github.com/iRachitKaushik" target="_blank" rel="noopener noreferrer">
           GitHub ↗
@@ -389,11 +389,11 @@ export function CodingActivity() {
         <RatingHistory data={data} />
         <SolvedProblems />
       </div>
-      <p className={styles.note}>
+      <p className={styles.note} style={{ minHeight: 36 }}>
         {data?.rating ? "Latest rated contests" : "Codeforces snapshot"} · LeetCode snapshot 16 Dec 2026
       </p>
       {data?.days?.length ? <Calendar days={data.days} /> : (
-        <div className={styles.calendar}>
+        <div className={styles.calendar} style={{ minHeight: "clamp(300px, 24vw, 360px)" }}>
           <a href="https://github.com/iRachitKaushik" target="_blank" rel="noopener noreferrer">
             View GitHub activity ↗
           </a>
