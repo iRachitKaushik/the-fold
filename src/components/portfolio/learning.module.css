@@ -366,7 +366,7 @@
 
 .calendar { margin-top: clamp(48px,6vw,96px); }
 .calendar .codingHeading { border: 0; padding-bottom: 16px; }
-.calendar a, .utility a, .utility button, .study a {
+.calendar a {
   color: #e2e9f3;
   text-decoration: none;
   background: none;
@@ -376,7 +376,7 @@
   cursor: pointer;
 }
 .calendar a { font-size: clamp(21px,2vw,32px); letter-spacing: -.035em; }
-.calendar small, .legend, .utility, .note, .controls, .labOutput {
+.calendar small, .legend, .note {
   color: #b4bac3;
   font: 12px/1.6 monospace;
 }
@@ -398,7 +398,7 @@
 .weeks span[data-level="2"], .legend i:nth-child(3) { background:#788fae; }
 .weeks span[data-level="3"], .legend i:nth-child(4) { background:#acc7e9; }
 .weeks span[data-level="4"], .legend i:nth-child(5) { background:#edf6ff; }
-.legend, .utility, .labOutput, .controls {
+.legend {
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -409,59 +409,10 @@
 .calendar input { width:100%; accent-color:#b9cfe8; height:16px; margin:10px 0 0; cursor:ew-resize; }
 
 .note { margin: 12px 0 0; font-size: 11px; }
-.utility { justify-content:flex-start; margin-top: 24px; }
-.utility a, .utility button, .controls button, .study a {
-  display:inline-flex;
-  align-items:center;
-  min-height:44px;
-  border-bottom:1px solid #535a63;
-}
-.utility :is(a,button):hover, .controls button:hover, .study a:hover {
-  color:white;
-  border-color:white;
-}
-.utility :focus-visible, .controls :focus-visible,
-.calendar :focus-visible, .study :focus-visible {
-  outline:2px solid #dbeaff;
-  outline-offset:4px;
-}
-.lab { border-block:1px solid #30343a; margin-top:36px; padding:30px 0; color:#f0f2f6; }
-.lab h3, .study h3 { font: 400 clamp(25px,3vw,42px)/1.2 Georgia,serif; letter-spacing:-.035em; margin:0 0 15px; }
-.lab p, .study p { color:#b8bec6; font: 15px/1.75 monospace; max-width:67ch; }
-.controls { margin:28px 0 10px; justify-content:flex-start; }
-.controls button { font:inherit; color:#c7d6e7; background:none; border:0; padding:0 4px; border-bottom:1px solid #444; cursor:pointer; }
-.controls button[aria-pressed="true"] { border-color:#fff; color:#fff; }
-.controls input { max-width:100%; accent-color:#b9cfe8; vertical-align:middle; }
-.bars { display:flex; height:clamp(120px,17vw,248px); align-items:end; gap:clamp(2px,.4vw,8px); margin:18px 0; }
-.bars i { flex:1; background:#39434f; }
-.bars i[data-checked="true"] { background:#95abc5; }
-.bars i[data-found="true"] { background:#ffe0ac; }
-.study { margin-top:clamp(36px,6vw,90px); padding-block:38px; border-top:1px solid #353535; }
-.studyGrid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,6vw,110px); align-items:center; }
-.study img { width:100%; height:auto; display:block; }
-.study small { font:11px/1.6 monospace; color:#aebdce; display:block; margin-bottom:18px; }
-.study details { margin-top:20px; }
-.study summary { cursor:pointer; color:#e7ebef; font:13px/1.5 monospace; min-height:44px; padding-block:12px; }
-.study b { color:#e1e7f0; }
-.studyArt { perspective:900px; }
-.studyArt > div { transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform .35s ease; }
-.pathway { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:24px 0; }
-.pathway span { padding:12px; border:1px solid #526275; font:12px monospace; color:#d5e6f8; }
-
+.calendar :focus-visible { outline:2px solid #dbeaff; outline-offset:4px; }
 @media (max-width:800px) {
-  .studyGrid { grid-template-columns:minmax(0,1fr); }
-  .controls { gap:8px 14px; }
   .calendar small, .legend { font-size:11px; }
-  .study p, .lab p { font-size:14px; }
 }
-@media (prefers-reduced-motion:no-preference) {
-  .bars i { transition:background .26s; }
-  .study details[open] p { animation:fadeIn .42s ease-out; }
-  .pathway span { animation:fadeIn .52s ease-out both; }
-  .pathway span:nth-child(2) { animation-delay:.09s; }
-  .pathway span:nth-child(3) { animation-delay:.18s; }
-}
-@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
 .chartFrame { position:relative; width:100%; height:112px; flex-shrink:0; }
 .curve { display:block; width:100%; height:100%; }
 .chartFrame i {
@@ -477,7 +428,7 @@
   background:#fff;
   box-shadow:0 0 0 7px #bcd2ee29;
 }
-.coding :is(a, button, input), .controls button, .utility button, .study button, .study summary {
+.coding :is(a, button, input) {
   scroll-margin-block: 90px 115px;
 }
 .coding .chartReadout span { max-width:58%; overflow-wrap:anywhere; }
@@ -492,8 +443,6 @@
 }
 .calendar input:focus-visible { display:block; }
 .calendar .legend { min-height:40px; }
-.utility { padding-bottom:28px; }
-.controls button { min-height:44px; }
 @media(max-width:520px){
   .chartFrame { height:98px; }
   .coding .chartReadout strong { font-size:32px; }
@@ -501,9 +450,4 @@
   .profileLink { min-height:56px; }
   .coding .summary { gap:6px 12px; justify-content:flex-start; }
   .coding .summary span + span::before { content:"· "; color:#939dac; }
-  .controls { column-gap:10px; }
-  .utility { padding-bottom:68px; }
-}
-@media(prefers-reduced-motion:reduce){
-  .studyArt > div { transition:none; transform:none; }
 }
