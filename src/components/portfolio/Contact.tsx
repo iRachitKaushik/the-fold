@@ -189,6 +189,7 @@ export default function Contact() {
 function usePortfolioMotion() {
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
     const fine = matchMedia("(pointer: fine)");
     const hero = document.querySelector<HTMLElement>("[data-gyros-screen]");
     const coding = document.getElementById("coding");
@@ -202,7 +203,7 @@ function usePortfolioMotion() {
     layer.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;display:none";
     const ctx = layer.getContext("2d");
     if (!ctx) return;
-    document.body.appendChild(layer);
+
     let frame = 0;
     const headings = Array.from(document.querySelectorAll<HTMLElement>("section h2"));
     const dots = Array.from(mark.querySelectorAll("circle"));
@@ -217,6 +218,8 @@ function usePortfolioMotion() {
       const y = coding.getBoundingClientRect().top;
       const t = clamp((height * 1.2 - y) / (height * 1.14));
       const show = !stop && t > 0 && t < 1 && width >= 760;
+      if (show && !layer.isConnected) document.body.appendChild(layer);
+      if (!show && layer.isConnected) layer.remove();
       layer.style.display = show ? "block" : "none";
       hero.style.opacity = show ? String(1 - t) : "";
       if (show) {
