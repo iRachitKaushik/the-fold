@@ -3,7 +3,7 @@ import AdaptiveCursor from "@/components/motion/AdaptiveCursor";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Navigation from "@/components/portfolio/Navigation";
 import Contact from "@/components/portfolio/Contact";
-import Learning from "@/components/portfolio/Learning";
+import Learning, { CodingActivity } from "@/components/portfolio/Learning";
 import SelectedWorks from "@/components/portfolio/SelectedWorks";
 import About from "@/components/portfolio/About";
 import IndiaClock from "./IndiaClock";
@@ -125,6 +125,7 @@ export default function GyrosPage() {
       <GyrosLab fallback={<StaticHorizon />} />
     </main>
     </div>
+    <CodingActivity />
     <About />
     <SelectedWorks />
     <Learning />
