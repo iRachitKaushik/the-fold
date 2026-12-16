@@ -152,7 +152,7 @@ export default function Learning() {
 }
 
 // Snapshot of the public profiles. Keep the date with the displayed figures.
-const rounds = [
+const savedRounds = [
   { date: "11 Dec", name: "Round 1140", rating: 402, change: 402, rank: 9479 },
   { date: "14 Dec", name: "Edu 197", rating: 702, change: 300, rank: 5567 },
   { date: "15 Dec", name: "Round 1141", rating: 1016, change: 314, rank: 2158 },
@@ -164,12 +164,6 @@ const levels = [
 ];
 const total = levels.reduce((sum, item) => sum + item.count, 0);
 const formatCount = new Intl.NumberFormat("en-US");
-const points = rounds.map(({ rating }, i) => ({
-  x: 16 + (368 * i) / (rounds.length - 1),
-  y: 100 - (rating / 1200) * 100,
-}));
-const trend = points.map(({ x, y }) => x + "," + y).join(" ");
-
 function useChartEntrance() {
   const ref = useRef<HTMLDivElement>(null);
   // Render complete figures for static HTML, reduced motion and older browsers.
@@ -206,9 +200,19 @@ function useChartEntrance() {
   return { ref, progress };
 }
 
-function RatingHistory() {
+function RatingHistory({ data }: { data: Activity | null }) {
+  const rounds = data?.rating?.recent ?? savedRounds;
+  const peak = data?.rating?.peak ?? 1016;
+  const ceiling = Math.max(1200, peak + 120);
+  const floor = Math.min(0, ...rounds.map(r => r.rating));
+  const points = rounds.map(({ rating }, i) => ({
+    x: rounds.length > 1 ? 16 + 368 * i / (rounds.length - 1) : 200,
+    y: 95 - (rating - floor) * 90 / (ceiling - floor),
+  }));
+  const trend = points.map(({ x, y }) => x + "," + y).join(" ");
   const { ref, progress } = useChartEntrance();
-  const [selected, setSelected] = useState(rounds.length - 1);
+  const [choice, setSelected] = useState<number | null>(null);
+  const selected = Math.min(choice ?? rounds.length - 1, rounds.length - 1);
   const round = rounds[selected];
 
   return (
@@ -222,7 +226,7 @@ function RatingHistory() {
           <strong aria-hidden="true">
             {formatCount.format(Math.round(round.rating * progress))}
           </strong>
-          <span>{round.name} · +{round.change}<br />Rank #{formatCount.format(round.rank)}</span>
+          <span>{round.name} · {round.change >= 0 ? "+" : ""}{round.change}<br />Rank #{formatCount.format(round.rank)}</span>
         </div>
         <svg className={styles.curve} viewBox="0 0 400 100" preserveAspectRatio="none"
           aria-hidden="true">
@@ -247,9 +251,9 @@ function RatingHistory() {
             ))}
           </g>
         </svg>
-        <div className={styles.rounds} role="group" aria-label="Contest rating history">
+        <div className={styles.rounds} style={{ gridTemplateColumns: "repeat(" + rounds.length + ", 1fr)" }} role="group" aria-label="Contest rating history">
           {rounds.map((item, i) => (
-            <button type="button" key={item.date} aria-pressed={selected === i}
+            <button type="button" key={item.date + item.name + i} aria-pressed={selected === i}
               aria-label={item.date + ", " + item.name + ", rating " + item.rating + ", rank " + item.rank}
               onClick={() => setSelected(i)}>
               {item.date}
@@ -259,8 +263,8 @@ function RatingHistory() {
       </div>
       <div className={styles.summary}>
         <span>Rating {formatCount.format(rounds[rounds.length - 1].rating)}</span>
-        <span>{rounds.length} rated contests</span>
-        <span>24 solved</span>
+        <span>{data?.rating?.contests ?? rounds.length} rated contests</span>
+        <span>Peak {formatCount.format(peak)}</span>
       </div>
     </div>
   );
@@ -315,17 +319,84 @@ function SolvedProblems() {
   );
 }
 
+const savedDays = Array.from("00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002220001001011000200000213344000001", (level, i) => ({
+  date: new Date(Date.UTC(2026, 5, 18 + i)).toISOString().slice(0, 10), level: Number(level),
+}));
+type Day = { date: string; level: number };
+type Activity = {
+  updated: string;
+  days: Day[] | null;
+  rating: { recent: typeof savedRounds; peak: number; contests: number } | null;
+};
+
+function Calendar({ data }: { data: Activity | null }) {
+  const { ref, progress } = useChartEntrance();
+  const [index, setIndex] = useState<number | null>(null);
+  const days = data?.days ?? savedDays;
+  const visible = days.slice(days.findIndex(day => new Date(day.date).getUTCDay() === 0));
+  const last = visible.length - 1;
+  const activeDays = visible.filter(d => d.level > 0).length;
+  const hovered = visible[Math.min(last, index ?? last)];
+  const dateLabel = (day: Day) => new Date(day.date).toLocaleDateString("en-GB", {
+    timeZone: "UTC", month: "short", day: "numeric", year: "numeric",
+  });
+  const levels = ["No activity", "Low", "Moderate", "High", "Very high"];
+  return (
+    <div className={styles.calendar} ref={ref}>
+      <div className={styles.codingHeading}>
+        <a href="https://github.com/iRachitKaushik" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+        <small>{activeDays} active days · {dateLabel(visible[0])} – {dateLabel(visible[last])}</small>
+      </div>
+      <div className={styles.weeks} aria-hidden="true" onPointerLeave={() => setIndex(null)}>
+        {visible.map((day, i) => (
+          <span key={day.date} data-level={day.level}
+            style={{ opacity: Math.min(1, Math.max(0.12, progress * 27 - Math.floor(i / 7))) }}
+            onPointerEnter={() => setIndex(i)} onClick={() => setIndex(i)} />
+        ))}
+      </div>
+      <div className={styles.legend}>
+        <span>{index === null ? "Contribution intensity" : dateLabel(hovered) + " · " + levels[hovered.level]}</span>
+        <span>Less <i /> <i /> <i /> <i /> <i /> More</span>
+      </div>
+      <input type="range" min="0" max={last} value={Math.min(last, index ?? last)}
+        aria-label="Inspect GitHub activity by day"
+        aria-valuetext={dateLabel(hovered) + " " + levels[hovered.level]}
+        onChange={event => setIndex(Number(event.target.value))} />
+    </div>
+  );
+}
+
 export function CodingActivity() {
+  const [data, setData] = useState<Activity | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/activity", { signal: controller.signal })
+      .then(res => res.ok ? res.json() : null)
+      .then(result => {
+        if (result?.updated && !controller.signal.aborted) setData(result);
+      }).catch(() => { /* Preserve dated snapshots while offline. */ });
+    return () => controller.abort();
+  }, []);
+  const stamp = data?.rating ? data.updated : "2026-12-16";
+  const label = new Date(stamp).toLocaleDateString("en-GB", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata",
+  });
   return (
     <section className={styles.coding} id="coding" aria-labelledby="coding-title">
       <div className={styles.codingHeading}>
         <h2 id="coding-title">Competitive programming</h2>
-        <time dateTime="2026-12-16">Updated 16 Dec 2026</time>
+        <time dateTime={stamp}>Codeforces · {label}</time>
       </div>
       <div className={styles.profiles}>
-        <RatingHistory />
+        <RatingHistory data={data} />
         <SolvedProblems />
       </div>
+      <p className={styles.note}>
+        {data?.rating ? "Latest rated contests" : "Codeforces snapshot"} · LeetCode snapshot 16 Dec 2026
+      </p>
+      <Calendar data={data} />
     </section>
   );
 }
