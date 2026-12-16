@@ -319,9 +319,6 @@ function SolvedProblems() {
   );
 }
 
-const savedDays = Array.from("00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002220001001011000200000213344000001", (level, i) => ({
-  date: new Date(Date.UTC(2026, 5, 18 + i)).toISOString().slice(0, 10), level: Number(level),
-}));
 type Day = { date: string; level: number };
 type Activity = {
   updated: string;
@@ -332,7 +329,16 @@ type Activity = {
 function Calendar({ data }: { data: Activity | null }) {
   const { ref, progress } = useChartEntrance();
   const [index, setIndex] = useState<number | null>(null);
-  const days = data?.days ?? savedDays;
+  const days = data?.days;
+  if (!days?.length) {
+    return (
+      <div className={styles.calendar}>
+        <a href="https://github.com/iRachitKaushik" target="_blank" rel="noopener noreferrer">
+          View GitHub activity ↗
+        </a>
+      </div>
+    );
+  }
   const visible = days.slice(days.findIndex(day => new Date(day.date).getUTCDay() === 0));
   const last = visible.length - 1;
   const activeDays = visible.filter(d => d.level > 0).length;
@@ -347,7 +353,7 @@ function Calendar({ data }: { data: Activity | null }) {
         <a href="https://github.com/iRachitKaushik" target="_blank" rel="noopener noreferrer">
           GitHub ↗
         </a>
-        <small>{activeDays} active days · {dateLabel(visible[0])} – {dateLabel(visible[last])}</small>
+        <small>{activeDays} public active days · {dateLabel(visible[0])} – {dateLabel(visible[last])}</small>
       </div>
       <div className={styles.weeks} aria-hidden="true" onPointerLeave={() => setIndex(null)}>
         {visible.map((day, i) => (
