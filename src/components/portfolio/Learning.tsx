@@ -166,51 +166,48 @@ const total = levels.reduce((sum, item) => sum + item.count, 0);
 const formatCount = new Intl.NumberFormat("en-US");
 function useChartEntrance() {
   const ref = useRef<HTMLDivElement>(null);
-  // Render complete figures for static HTML, reduced motion and older browsers.
-  const [progress, setProgress] = useState(1);
-
   useEffect(() => {
-    const node = ref.current;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!node || reduce.matches || !("IntersectionObserver" in window)) return;
+    const root = ref.current;
+    const target = root?.querySelector<HTMLElement | SVGElement>("[data-chart]");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!target || reduced.matches || !("IntersectionObserver" in window)) return;
 
-    let frame = 0;
+    // Do not replay an entrance on an already visible chart or after a data refresh.
+    if (target.getBoundingClientRect().top < innerHeight) return;
+    let animation: Animation | undefined;
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || entry.intersectionRatio < 0.15) return;
+      if (!entry.isIntersecting) return;
       observer.disconnect();
-      const start = performance.now();
-      function draw(now: number) {
-        if (reduce.matches || document.querySelector('[data-render-state="paused"]')) {
-          setProgress(1);
-          return;
-        }
-        const t = Math.min(1, Math.max(0, (now - start) / 1150));
-        setProgress(1 - (1 - t) ** 3);
-        if (t < 1) frame = requestAnimationFrame(draw);
-      }
-      frame = requestAnimationFrame(draw);
-    }, { threshold: 0.15 });
-    observer.observe(node);
+      if (reduced.matches || document.querySelector('[data-render-state="paused"]')) return;
+      const ring = target.getAttribute("data-chart") === "ring";
+      animation = target.animate(ring
+        ? [{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "scale(1)" }]
+        : [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }],
+        { duration: 640, easing: "cubic-bezier(.22,1,.36,1)" });
+    }, { rootMargin: "36px 0px" });
+    const finish = () => animation?.cancel();
+    observer.observe(target);
+    reduced.addEventListener("change", finish);
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(frame);
+      reduced.removeEventListener("change", finish);
+      finish();
     };
   }, []);
-
-  return { ref, progress };
+  return ref;
 }
 
 function RatingHistory({ data }: { data: Activity | null }) {
   const rounds = data?.rating?.recent ?? savedRounds;
   const peak = data?.rating?.peak ?? 1016;
-  const ceiling = Math.max(1200, peak + 120);
+  const ceiling = Math.max(1200, ...rounds.map(r => r.rating + 120));
   const floor = Math.min(0, ...rounds.map(r => r.rating));
   const points = rounds.map(({ rating }, i) => ({
     x: rounds.length > 1 ? 16 + 368 * i / (rounds.length - 1) : 200,
     y: 95 - (rating - floor) * 90 / (ceiling - floor),
   }));
   const trend = points.map(({ x, y }) => x + "," + y).join(" ");
-  const { ref, progress } = useChartEntrance();
+  const ref = useChartEntrance();
   const [choice, setSelected] = useState<number | null>(null);
   const selected = Math.min(choice ?? rounds.length - 1, rounds.length - 1);
   const round = rounds[selected];
@@ -224,10 +221,11 @@ function RatingHistory({ data }: { data: Activity | null }) {
       <div className={styles.plot}>
         <div className={styles.chartReadout}>
           <strong aria-hidden="true">
-            {formatCount.format(Math.round(round.rating * progress))}
+            {formatCount.format(round.rating)}
           </strong>
           <span>{round.name} · {round.change >= 0 ? "+" : ""}{round.change}<br />Rank #{formatCount.format(round.rank)}</span>
         </div>
+        <div className={styles.chartFrame} data-chart="rating">
         <svg className={styles.curve} viewBox="0 0 400 100" preserveAspectRatio="none"
           aria-hidden="true">
           <defs>
@@ -239,18 +237,16 @@ function RatingHistory({ data }: { data: Activity | null }) {
           {[15, 50, 85].map(y => (
             <line key={y} x1="0" x2="400" y1={y} y2={y} stroke="#303030" strokeDasharray="2 5" />
           ))}
-          <g style={{ clipPath: "inset(0 " + (1 - progress) * 100 + "% 0 0)" }}>
+          <g>
             <polygon points={"16,100 " + trend + " 384,100"} fill="url(#fold-rating-fill)" />
             <polyline points={trend} stroke="#c6d8ee" strokeWidth="2" fill="none" />
-            {points.map(({ x, y }, i) => (
-              <g key={x}>
-                {selected === i && <circle cx={x} cy={y} r="11" fill="#bcd2ee" opacity=".18" />}
-                <circle cx={x} cy={y} r="4" stroke="#c6d8ee" strokeWidth="2"
-                  fill={selected === i ? "#fff" : "#000"} />
-              </g>
-            ))}
           </g>
         </svg>
+        {points.map(({ x, y }, i) => (
+          <i key={x} aria-hidden="true" data-selected={selected === i}
+            style={{ left: x / 4 + "%", top: y + "%" }} />
+        ))}
+        </div>
         <div className={styles.rounds} style={{ gridTemplateColumns: "repeat(" + rounds.length + ", 1fr)" }} role="group" aria-label="Contest rating history">
           {rounds.map((item, i) => (
             <button type="button" key={item.date + item.name + i} aria-pressed={selected === i}
@@ -271,7 +267,7 @@ function RatingHistory({ data }: { data: Activity | null }) {
 }
 
 function SolvedProblems() {
-  const { ref, progress } = useChartEntrance();
+  const ref = useChartEntrance();
   const [selected, setSelected] = useState<number | null>(null);
   const active = selected === null ? null : levels[selected];
   const count = active?.count ?? total;
@@ -284,11 +280,11 @@ function SolvedProblems() {
       </a>
       <div className={styles.solves}>
         <div className={styles.dial} aria-hidden="true">
-          <svg viewBox="0 0 200 200" fill="none" strokeWidth="11">
+          <svg data-chart="ring" viewBox="0 0 200 200" fill="none" strokeWidth="11">
             <circle cx="100" cy="100" r="89" stroke="#222" />
             {levels.map((level, i) => {
               const start = levels.slice(0, i).reduce((sum, d) => sum + d.count, 0);
-              const length = Math.max(0, Math.min(level.count, progress * total - start));
+              const length = level.count;
               return (
                 <circle key={level.name} cx="100" cy="100" r="89" pathLength={total}
                   transform="rotate(-90 100 100)" stroke={level.color}
@@ -297,7 +293,7 @@ function SolvedProblems() {
               );
             })}
           </svg>
-          <strong>{Math.round(count * progress)}</strong>
+          <strong>{count}</strong>
           <span className={styles.dialLabel}>{active?.name ?? "Solved"}</span>
         </div>
         <div className={styles.breakdown} role="group" aria-label="Problems solved by difficulty">
@@ -327,7 +323,7 @@ type Activity = {
 };
 
 function Calendar({ days }: { days: Day[] }) {
-  const { ref, progress } = useChartEntrance();
+  const ref = useChartEntrance();
   const [index, setIndex] = useState<number | null>(null);
   const visible = days.slice(days.findIndex(day => new Date(day.date).getUTCDay() === 0));
   const last = visible.length - 1;
@@ -343,12 +339,11 @@ function Calendar({ days }: { days: Day[] }) {
         <a href="https://github.com/iRachitKaushik" target="_blank" rel="noopener noreferrer">
           GitHub ↗
         </a>
-        <small>{activeDays} public active days · {dateLabel(visible[0])} – {dateLabel(visible[last])}</small>
+        <small>{activeDays} days with public contributions · {dateLabel(visible[0])} – {dateLabel(visible[last])}</small>
       </div>
-      <div className={styles.weeks} aria-hidden="true" onPointerLeave={() => setIndex(null)}>
+      <div data-chart="calendar" className={styles.weeks} aria-hidden="true" onPointerLeave={e => { if (e.pointerType === "mouse") setIndex(null); }}>
         {visible.map((day, i) => (
           <span key={day.date} data-level={day.level}
-            style={{ opacity: Math.min(1, Math.max(0.12, progress * 27 - Math.floor(i / 7))) }}
             onPointerEnter={() => setIndex(i)} onClick={() => setIndex(i)} />
         ))}
       </div>
