@@ -140,8 +140,6 @@ export default function Learning() {
           })}
         </div>
 
-        <CodingActivity />
-
         <div
           className={styles.endnote}
           data-reveal="text"
@@ -317,17 +315,17 @@ function SolvedProblems() {
   );
 }
 
-function CodingActivity() {
+export function CodingActivity() {
   return (
-    <div className={styles.coding} id="coding">
+    <section className={styles.coding} id="coding" aria-labelledby="coding-title">
       <div className={styles.codingHeading}>
-        <h3>Competitive programming</h3>
+        <h2 id="coding-title">Competitive programming</h2>
         <time dateTime="2026-12-16">Updated 16 Dec 2026</time>
       </div>
       <div className={styles.profiles}>
         <RatingHistory />
         <SolvedProblems />
       </div>
-    </div>
+    </section>
   );
 }
