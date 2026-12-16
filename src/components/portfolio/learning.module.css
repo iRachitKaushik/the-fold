@@ -236,3 +236,128 @@
 .trigger {
   padding-block: 28px;
 }
+
+/* Competitive programming */
+.coding {
+  margin-top: clamp(64px, 8vw, 132px);
+  font-variant-numeric: tabular-nums;
+}
+.codingHeading, .profileLink, .summary, .breakdown button, .chartReadout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.codingHeading {
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #333;
+}
+.codingHeading h3 {
+  margin: 0;
+  font: 400 clamp(25px, 2.8vw, 42px)/1.15 Georgia, serif;
+  letter-spacing: -.04em;
+}
+.codingHeading time, .summary, .chartReadout, .profileLink small,
+.rounds button, .breakdown button, .dialLabel {
+  font: 12px/1.5 monospace;
+  color: #aaa;
+}
+.codingHeading time, .dialLabel {
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.profile {
+  padding: 36px 4vw 0 0;
+  min-width: 0;
+}
+.profile + .profile {
+  border-left: 1px solid #292929;
+  padding: 36px 0 0 4vw;
+}
+.profileLink {
+  color: #eee;
+  text-decoration: none;
+  font-size: clamp(21px, 2vw, 32px);
+  letter-spacing: -.035em;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.profileLink small {
+  letter-spacing: 0;
+  padding-block: 6px;
+}
+.profileLink:hover small { color: white; text-decoration: underline; }
+.profileLink:focus-visible, .coding button:focus-visible {
+  outline: 2px solid #cdd7e4;
+  outline-offset: 3px;
+}
+.plot, .solves {
+  height: 264px;
+  display: flex;
+  justify-content: center;
+}
+.plot { flex-direction: column; }
+.chartReadout { margin: 8px 0; flex-wrap: wrap; gap: 2px 10px; }
+.chartReadout strong, .dial strong {
+  color: #f0f3f7;
+  font: 400 clamp(38px, 4.5vw, 68px)/1 monospace;
+  letter-spacing: -.07em;
+}
+.chartReadout span { text-align: right; }
+.curve { width: 100%; height: 112px; overflow: visible; }
+.rounds { display: grid; grid-template-columns: repeat(3, 1fr); }
+.rounds button, .breakdown button {
+  background: transparent;
+  border: 0;
+  min-height: 44px;
+  cursor: pointer;
+  padding: 0;
+}
+.rounds button:first-child { text-align: left; }
+.rounds button:last-child { text-align: right; }
+.coding button[aria-pressed="true"], .coding button:hover { color: #fff; }
+.rounds button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 5px; }
+.solves { gap: 9%; align-items: center; }
+.dial {
+  position: relative;
+  width: min(48%, 198px);
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 6px;
+}
+.dial svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dial strong { font-size: clamp(30px, 3.8vw, 56px); }
+.breakdown { flex: 1; min-width: 112px; }
+.breakdown button { width: 100%; border-bottom: 1px solid #292929; }
+.breakdown button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+.breakdown b { margin-left: auto; font-weight: 400; }
+.breakdown button[aria-pressed="true"] b { text-decoration: underline; text-underline-offset: 4px; }
+.summary {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  border-top: 1px solid #292929;
+  padding-top: 18px;
+}
+@media (max-width: 820px) {
+  .profiles { grid-template-columns: minmax(0, 1fr); }
+  .profile { padding: 28px 0 36px; }
+  .profile + .profile { border: 0; border-top: 1px solid #333; padding: 28px 0 0; }
+  .solves { height: clamp(198px, 60vw, 260px); gap: 6%; }
+  .plot { height: 240px; }
+  .dial strong { font-size: clamp(28px, 8vw, 50px); }
+  .summary, .rounds button, .chartReadout, .profileLink small { font-size: 11px; }
+}
