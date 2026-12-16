@@ -7,6 +7,7 @@ import styles from "./navigation.module.css";
 
 const sections = [
   { id: "home", label: "Home" },
+  { id: "coding", label: "Coding" },
   { id: "about", label: "About" },
   { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
