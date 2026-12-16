@@ -339,7 +339,10 @@ function Calendar({ days }: { days: Day[] }) {
         <a href="https://github.com/iRachitKaushik" target="_blank" rel="noopener noreferrer">
           GitHub ↗
         </a>
-        <small>{activeDays} days with public contributions · {dateLabel(visible[0])} – {dateLabel(visible[last])}</small>
+        <small>
+          <span style={{ whiteSpace: "nowrap" }}>{activeDays} active days</span>{" · "}
+          <span style={{ whiteSpace: "nowrap" }}>{dateLabel(visible[0])} – {dateLabel(visible[last])}</span>
+        </small>
       </div>
       <div data-chart="calendar" className={styles.weeks} aria-hidden="true" onPointerLeave={e => { if (e.pointerType === "mouse") setIndex(null); }}>
         {visible.map((day, i) => (
@@ -348,7 +351,7 @@ function Calendar({ days }: { days: Day[] }) {
         ))}
       </div>
       <div className={styles.legend}>
-        <span>{index === null ? "Contribution intensity" : dateLabel(hovered) + " · " + levels[hovered.level]}</span>
+        <span>{index === null ? "Public contributions" : dateLabel(hovered) + " · " + levels[hovered.level]}</span>
         <span>Less <i /> <i /> <i /> <i /> <i /> More</span>
       </div>
       <input type="range" min="0" max={last} value={Math.min(last, index ?? last)}
@@ -378,14 +381,14 @@ export function CodingActivity() {
     <section className={styles.coding} id="coding" aria-labelledby="coding-title">
       <div className={styles.codingHeading}>
         <h2 id="coding-title">Competitive programming</h2>
-        <time dateTime={stamp}>Codeforces · {label}</time>
+        <time dateTime={stamp}>{data?.rating ? "Codeforces" : "Codeforces snapshot"} · {label}</time>
       </div>
       <div className={styles.profiles}>
         <RatingHistory data={data} />
         <SolvedProblems />
       </div>
-      <p className={styles.note} style={{ minHeight: 36 }}>
-        {data?.rating ? "Latest rated contests" : "Codeforces snapshot"} · LeetCode snapshot 16 Dec 2026
+      <p className={styles.note} style={{ textAlign: "right" }}>
+        LeetCode snapshot · <time dateTime="2026-12-16">16 Dec 2026</time>
       </p>
       {data?.days?.length ? <Calendar days={data.days} /> : (
         <div className={styles.calendar} style={{ minHeight: "clamp(300px, 24vw, 360px)" }}>
