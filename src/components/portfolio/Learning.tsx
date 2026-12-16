@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import styles from "./learning.module.css";
 
@@ -140,6 +140,8 @@ export default function Learning() {
           })}
         </div>
 
+        <CodingActivity />
+
         <div
           className={styles.endnote}
           data-reveal="text"
@@ -148,5 +150,184 @@ export default function Learning() {
         </div>
       </section>
     </ScrollReveal>
+  );
+}
+
+// Snapshot of the public profiles. Keep the date with the displayed figures.
+const rounds = [
+  { date: "11 Dec", name: "Round 1140", rating: 402, change: 402, rank: 9479 },
+  { date: "14 Dec", name: "Edu 197", rating: 702, change: 300, rank: 5567 },
+  { date: "15 Dec", name: "Round 1141", rating: 1016, change: 314, rank: 2158 },
+];
+const levels = [
+  { name: "Easy", count: 87, color: "#e2e9f3" },
+  { name: "Medium", count: 28, color: "#95abc5" },
+  { name: "Hard", count: 1, color: "#d8ae76" },
+];
+const total = levels.reduce((sum, item) => sum + item.count, 0);
+const formatCount = new Intl.NumberFormat("en-US");
+const points = rounds.map(({ rating }, i) => ({
+  x: 16 + (368 * i) / (rounds.length - 1),
+  y: 100 - (rating / 1200) * 100,
+}));
+const trend = points.map(({ x, y }) => x + "," + y).join(" ");
+
+function useChartEntrance() {
+  const ref = useRef<HTMLDivElement>(null);
+  // Render complete figures for static HTML, reduced motion and older browsers.
+  const [progress, setProgress] = useState(1);
+
+  useEffect(() => {
+    const node = ref.current;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!node || reduce.matches || !("IntersectionObserver" in window)) return;
+
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.15) return;
+      observer.disconnect();
+      const start = performance.now();
+      function draw(now: number) {
+        if (reduce.matches || document.querySelector('[data-render-state="paused"]')) {
+          setProgress(1);
+          return;
+        }
+        const t = Math.min(1, Math.max(0, (now - start) / 1150));
+        setProgress(1 - (1 - t) ** 3);
+        if (t < 1) frame = requestAnimationFrame(draw);
+      }
+      frame = requestAnimationFrame(draw);
+    }, { threshold: 0.15 });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return { ref, progress };
+}
+
+function RatingHistory() {
+  const { ref, progress } = useChartEntrance();
+  const [selected, setSelected] = useState(rounds.length - 1);
+  const round = rounds[selected];
+
+  return (
+    <div className={styles.profile} ref={ref}>
+      <a className={styles.profileLink} href="https://codeforces.com/profile/rachitkaushik"
+        target="_blank" rel="noopener noreferrer">
+        Codeforces <small>@rachitkaushik ↗</small>
+      </a>
+      <div className={styles.plot}>
+        <div className={styles.chartReadout}>
+          <strong aria-hidden="true">
+            {formatCount.format(Math.round(round.rating * progress))}
+          </strong>
+          <span>{round.name} · +{round.change}<br />Rank #{formatCount.format(round.rank)}</span>
+        </div>
+        <svg className={styles.curve} viewBox="0 0 400 100" preserveAspectRatio="none"
+          aria-hidden="true">
+          <defs>
+            <linearGradient id="fold-rating-fill" x1="0" x2="0" y1="0" y2="1">
+              <stop stopColor="#bcd2ee" stopOpacity=".22" />
+              <stop offset="1" stopColor="#bcd2ee" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {[15, 50, 85].map(y => (
+            <line key={y} x1="0" x2="400" y1={y} y2={y} stroke="#303030" strokeDasharray="2 5" />
+          ))}
+          <g style={{ clipPath: "inset(0 " + (1 - progress) * 100 + "% 0 0)" }}>
+            <polygon points={"16,100 " + trend + " 384,100"} fill="url(#fold-rating-fill)" />
+            <polyline points={trend} stroke="#c6d8ee" strokeWidth="2" fill="none" />
+            {points.map(({ x, y }, i) => (
+              <g key={x}>
+                {selected === i && <circle cx={x} cy={y} r="11" fill="#bcd2ee" opacity=".18" />}
+                <circle cx={x} cy={y} r="4" stroke="#c6d8ee" strokeWidth="2"
+                  fill={selected === i ? "#fff" : "#000"} />
+              </g>
+            ))}
+          </g>
+        </svg>
+        <div className={styles.rounds} role="group" aria-label="Contest rating history">
+          {rounds.map((item, i) => (
+            <button type="button" key={item.date} aria-pressed={selected === i}
+              aria-label={item.date + ", " + item.name + ", rating " + item.rating + ", rank " + item.rank}
+              onClick={() => setSelected(i)}>
+              {item.date}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className={styles.summary}>
+        <span>Rating {formatCount.format(rounds[rounds.length - 1].rating)}</span>
+        <span>{rounds.length} rated contests</span>
+        <span>24 solved</span>
+      </div>
+    </div>
+  );
+}
+
+function SolvedProblems() {
+  const { ref, progress } = useChartEntrance();
+  const [selected, setSelected] = useState<number | null>(null);
+  const active = selected === null ? null : levels[selected];
+  const count = active?.count ?? total;
+
+  return (
+    <div className={styles.profile} ref={ref}>
+      <a className={styles.profileLink} href="https://leetcode.com/u/iRachitKaushik/"
+        target="_blank" rel="noopener noreferrer">
+        LeetCode <small>@iRachitKaushik ↗</small>
+      </a>
+      <div className={styles.solves}>
+        <div className={styles.dial} aria-hidden="true">
+          <svg viewBox="0 0 200 200" fill="none" strokeWidth="11">
+            <circle cx="100" cy="100" r="89" stroke="#222" />
+            {levels.map((level, i) => {
+              const start = levels.slice(0, i).reduce((sum, d) => sum + d.count, 0);
+              const length = Math.max(0, Math.min(level.count, progress * total - start));
+              return (
+                <circle key={level.name} cx="100" cy="100" r="89" pathLength={total}
+                  transform="rotate(-90 100 100)" stroke={level.color}
+                  strokeDasharray={Math.max(0, length - 0.35) + " " + total}
+                  strokeDashoffset={-start} opacity={!active || active === level ? 1 : 0.18} />
+              );
+            })}
+          </svg>
+          <strong>{Math.round(count * progress)}</strong>
+          <span className={styles.dialLabel}>{active?.name ?? "Solved"}</span>
+        </div>
+        <div className={styles.breakdown} role="group" aria-label="Problems solved by difficulty">
+          {levels.map((level, i) => (
+            <button key={level.name} type="button" aria-pressed={selected === i}
+              style={{ "--swatch": level.color } as CSSProperties}
+              onClick={() => setSelected(selected === i ? null : i)}>
+              {level.name} <b>{level.count}</b>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className={styles.summary}>
+        <span>{total} solved</span>
+        <span>79 active days</span>
+        <span>37-day best streak</span>
+      </div>
+    </div>
+  );
+}
+
+function CodingActivity() {
+  return (
+    <div className={styles.coding} id="coding">
+      <div className={styles.codingHeading}>
+        <h3>Competitive programming</h3>
+        <time dateTime="2026-12-16">Updated 16 Dec 2026</time>
+      </div>
+      <div className={styles.profiles}>
+        <RatingHistory />
+        <SolvedProblems />
+      </div>
+    </div>
   );
 }
