@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
@@ -95,4 +96,29 @@ test("keyboard navigation exposes skip link", async ({ page }) => {
   await expect(
     page.locator("#about")
   ).toBeFocused();
+});
+
+test("resume download includes the public projects and profile links", async ({ page }) => {
+  const button = page.getByRole("button", { name: /Download résumé/ });
+  await expect(button).toBeVisible();
+  const pending = page.waitForEvent("download");
+  await button.press("Enter");
+  const download = await pending;
+  expect(download.suggestedFilename()).toBe("Rachit-Kaushik-Resume.html");
+  const html = await readFile(await download.path() as string, "utf8");
+  expect(html).toContain("Rachit Kaushik");
+  expect(html).toContain("Mentrith");
+  expect(html).toContain("SpendWise");
+  expect(html).toContain("https://codeforces.com/profile/rachitkaushik");
+});
+
+test("coding precedes About and both search strategies reach the target", async ({ page }) => {
+  await expect(page.locator("#home ~ #coding ~ #about, #home ~ #coding ~ * #about")).toHaveCount(1);
+  const lab = page.locator("#lab");
+  const finish = lab.getByRole("button", { name: "Show result" });
+  await finish.press("Enter");
+  await expect(lab.locator("output")).toHaveText("Step 5 · Found 27");
+  await lab.getByRole("button", { name: "Linear" }).press("Enter");
+  await finish.press("Enter");
+  await expect(lab.locator("output")).toHaveText("Step 27 · Found 27");
 });
