@@ -15,12 +15,15 @@ test("homepage displays professional identity", async ({ page }) => {
     page.getByRole("heading", { level: 1 })
   ).toContainText(/Rachit\s*Kaushik/i);
 
-  await expect(
-    page.locator("[data-gyros-screen]")
-      .getByText("Aspiring AI Engineer", {
-        exact: true,
-      })
-  ).toBeVisible();
+  const featured = page.locator("[data-gyros-screen]").getByRole("link", {
+    name: /SpendWise.*cash and UPI/i,
+  });
+  await expect(featured).toBeVisible();
+  await expect(featured).toBeInViewport({ ratio: 0.95 });
+  await expect(featured).toHaveAttribute(
+    "href", "https://spend-wise-theta-eosin.vercel.app/"
+  );
+  await expect(page.getByTestId("fold-initialization")).toHaveCount(0);
 });
 
 test("work navigation functions correctly", async ({ page }) => {
