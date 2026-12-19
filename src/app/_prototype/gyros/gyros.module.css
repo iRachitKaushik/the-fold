@@ -109,7 +109,7 @@
 
 .scrollTrack {
   position: relative;
-  height: 320svh;
+  height: 155svh;
   background: #000;
   --gyros-progress: 0;
 }
@@ -181,254 +181,61 @@
 }
 
 
-/* Personal portfolio hero */
 
-.identityHeading {
-  text-align: center;
-  padding-inline: 16px;
-}
-
+.header { display: none; }
+.identityHeading { margin-top: clamp(12px, 3svh, 36px); }
 .identityHeading h1 {
-  font-size: clamp(32px, 5.4vw, 82px);
+  font-size: clamp(24px, 7.6vw, 118px);
+  letter-spacing: .025em;
   line-height: 1.08;
-  letter-spacing: 0.035em;
-  font-weight: 400;
   text-transform: uppercase;
-  margin: 0;
-  white-space: normal;
 }
-
 .identityDetails {
   display: grid;
   justify-items: center;
-  gap: 7px;
-  margin-top: 22px;
+  gap: 16px;
+  margin-top: 16px;
 }
-
 .identityHeading .location {
   font-size: 11px;
-  color: #a5a5a5;
+  color: #aaa;
+  letter-spacing: .08em;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.09em;
-  text-transform: none;
-  margin: 0 0 4px;
-}
-
-.identityHeading .degree {
-  font-size: 13px;
-  color: #e5e5e5;
-  letter-spacing: 0.04em;
-  text-transform: none;
   margin: 0;
 }
-
-.identityHeading .profession {
-  font-size: 13px;
-  color: #b7b7b7;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  margin: 0;
+.feature {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #0b0b0b;
+  text-decoration: none;
+  text-align: left;
+  color: #ccc;
+  font: 14px/1.4 system-ui, sans-serif;
 }
-
-@media (max-width: 640px) {
-  .identityHeading h1 {
-    font-size: clamp(27px, 7.5vw, 42px);
-    letter-spacing: 0.015em;
-  }
-
-  .identityDetails {
-    margin-top: 16px;
-    gap: 5px;
-  }
-
-  .identityHeading .location {
-    font-size: 10px;
-  }
-
-  .identityHeading .degree,
-  .identityHeading .profession {
-    font-size: 12px;
-  }
+.feature strong { color: white; font-weight: 600; }
+.feature span:last-child { color: white; font-size: 18px; }
+.feature:hover, .feature:focus-visible { border-color: white; background: #181818; }
+.feature:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.footer { padding-bottom: 54px; }
+.footer > span { display: grid; align-items: center; min-height: 44px; }
+.footer button { min-height: 44px; }
+@media (max-width: 620px) {
+  .identityHeading h1 { font-size: 8.1vw; letter-spacing: .01em; }
+  .feature { grid-template-columns: 1fr auto; gap: 2px 12px; font-size: 13px; }
+  .feature strong { font-size: 15px; }
+  .feature span:last-child { grid-column: 2; grid-row: 1 / 3; }
+  .footer { padding-bottom: 66px; }
 }
-
-/* Cinematic personal identity reveal */
-
-@media (prefers-reduced-motion: no-preference) {
-  :global(body:has(
-    [data-testid="fold-initialization"][data-done="true"]
-  )) .identityHeading h1 {
-    animation: identity-enter 1.5s
-      cubic-bezier(.16,1,.3,1) both;
-  }
-
-  :global(body:has(
-    [data-testid="fold-initialization"][data-done="true"]
-  )) .identityDetails > p {
-    animation: identity-enter 1.2s
-      cubic-bezier(.16,1,.3,1) both;
-  }
-
-  :global(body:has(
-    [data-testid="fold-initialization"][data-done="true"]
-  )) .identityDetails > p:nth-child(1) {
-    animation-delay: 180ms;
-  }
-
-  :global(body:has(
-    [data-testid="fold-initialization"][data-done="true"]
-  )) .identityDetails > p:nth-child(2) {
-    animation-delay: 280ms;
-  }
-
-  :global(body:has(
-    [data-testid="fold-initialization"][data-done="true"]
-  )) .identityDetails > p:nth-child(3) {
-    animation-delay: 380ms;
-  }
-}
-
-@keyframes identity-enter {
-  from {
-    opacity: 0;
-    transform: translateY(38px);
-    filter: blur(5px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-/* Adaptive layout v1 */
-
-@media (max-width: 760px) {
-  .page {
-    padding-inline: 20px;
-  }
-
-  .identityHeading {
-    padding-inline: 0;
-  }
-
-  .identityHeading h1 {
-    font-size: clamp(23px, 7.4vw, 48px);
-    letter-spacing: .015em;
-  }
-
-  .identityDetails {
-    margin-top: 16px;
-    gap: 6px;
-  }
-
-  .stage {
-    min-height: 0;
-    min-width: 0;
-  }
-
-  .footer {
-    font-size: 9px;
-    gap: 10px;
-  }
-
-  .footer button {
-    min-height: 44px;
-  }
-}
-
-@media (max-height: 480px) and (orientation: landscape) {
-  .identityHeading h1 {
-    font-size: 28px;
-  }
-
-  .identityDetails {
-    margin-top: 8px;
-    gap: 3px;
-  }
-
-  .identityHeading .degree,
-  .identityHeading .profession {
-    font-size: 10px;
-  }
-}
-
-/* Mobile identity clearance */
-
-@media (max-width: 760px) {
-  .identityHeading {
-    margin-top: 28px;
-  }
-
-  .identityHeading h1 {
-    font-size: clamp(23px, 7vw, 42px);
-  }
-}
-
-@media (max-height: 480px) and (orientation: landscape) {
-  .identityHeading {
-    margin-top: 8px;
-  }
-}
-
-/* Refined personal identity */
-
-.identityHeading h1 {
-  font-size: clamp(42px, 7vw, 118px);
-  font-weight: 400;
-  letter-spacing: .025em;
-  line-height: 1.08;
-}
-
-.identityHeading {
-  margin-top: 12px;
-}
-
-.identityDetails {
-  margin-top: 25px;
-}
-
-.header {
-  visibility: hidden;
-}
-
-.footer {
-  padding-bottom: 54px;
-}
-
-@media (max-width: 760px) {
-  .identityHeading {
-    margin-top: 16px;
-  }
-
-  .identityHeading h1 {
-    font-size: clamp(25px, 8.2vw, 52px);
-    letter-spacing: .01em;
-  }
-
-  .identityDetails {
-    margin-top: 18px;
-  }
-
-  .footer {
-    padding-bottom: 66px;
-  }
-}
-
-@media (max-height: 480px) and (orientation: landscape) {
-  .identityHeading h1 {
-    font-size: 30px;
-  }
-
-  .identityHeading {
-    margin-top: 0;
-  }
-
-  .identityDetails {
-    margin-top: 8px;
-  }
-
-  .footer {
-    padding-bottom: 42px;
-  }
+@media (max-height: 500px) and (orientation: landscape) {
+  .page { padding-block: 8px; }
+  .identityHeading { margin-top: 0; }
+  .identityHeading h1 { font-size: 28px; }
+  .identityDetails { margin-top: 6px; gap: 6px; }
+  .feature { padding-block: 5px; }
+  .footer { padding-block: 4px 44px; }
 }

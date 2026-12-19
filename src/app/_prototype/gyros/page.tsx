@@ -1,3 +1,4 @@
+import { portfolioProjects } from "@/content/portfolioProjects";
 import type { Metadata } from "next";
 import AdaptiveCursor from "@/components/motion/AdaptiveCursor";
 import SmoothScroll from "@/components/motion/SmoothScroll";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     absolute: "Rachit Kaushik - Independent Builder",
   },
   description:
-    "Aspiring AI engineer and independent builder from India. Exploring artificial intelligence, software engineering and product development.",
+    "I build software in India. Explore SpendWise for tracking cash and UPI spending, and Mentrith for planning coding practice.",
 
   authors: [{ name: "Rachit Kaushik" }],
   creator: "Rachit Kaushik",
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rachit Kaushik - Independent Builder",
     description:
-      "Exploring intelligence, engineering and meaningful technology.",
+      "I build software in India. Explore SpendWise for tracking cash and UPI spending, and Mentrith for planning coding practice.",
     type: "website",
     locale: "en_IN",
     siteName: "Rachit Kaushik",
@@ -48,12 +49,24 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Rachit Kaushik - Independent Builder",
     description:
-      "Aspiring AI Engineer | Independent Builder",
+      "I build software in India. Explore SpendWise for tracking cash and UPI spending, and Mentrith for planning coding practice.",
   },
 };
 
 function StaticHorizon() {
   const data = generateEventHorizon(3200);
+
+  // Batch the static stars so hydration only needs eight SVG paths.
+  const layers = Array<string>(8).fill("");
+  data.seeds.forEach((seed, i) => {
+    const z = data.positions[i * 3 + 2];
+    const scale = 640 / (6.4 - z);
+    const x = 250 + data.positions[i * 3] * scale;
+    const y = 250 - data.positions[i * 3 + 1] * scale;
+    const depth = Math.max(0, Math.min(3, Math.round(1.5 + z)));
+    layers[2 * depth + Number(seed > 0.5)] +=
+      `M${x.toFixed(1)} ${y.toFixed(1)}h.01`;
+  });
 
   return (
     <svg
@@ -61,27 +74,11 @@ function StaticHorizon() {
       className={styles.fallback}
       aria-hidden="true"
     >
-      {Array.from(
-        { length: data.seeds.length },
-        (_, i) => {
-          const x = data.positions[i * 3];
-          const y = data.positions[i * 3 + 1];
-          const z = data.positions[i * 3 + 2];
-
-          const perspective = 6.4 / (6.4 - z);
-
-          return (
-            <circle
-              key={i}
-              cx={(250 + x * 100 * perspective).toFixed(3)}
-              cy={(250 - y * 100 * perspective).toFixed(3)}
-              r={(0.5 + data.seeds[i] * 0.5).toFixed(3)}
-              fill="#E0E6EF"
-              opacity={(0.45 + z * 0.19).toFixed(3)}
-            />
-          );
-        }
-      )}
+      {layers.map((path, i) => (
+        <path key={i} d={path} fill="none" stroke="#E0E6EF"
+          strokeLinecap="round" strokeWidth={i % 2 ? 1.7 : 1.1}
+          opacity={0.22 + Math.floor(i / 2) * 0.15} />
+      ))}
     </svg>
   );
 }
@@ -112,13 +109,12 @@ export default function GyrosPage() {
             <IndiaClock />
           </p>
 
-          <p className={styles.degree}>
-            B.Tech CSE (AI &amp; ML)
-          </p>
-
-          <p className={styles.profession}>
-            Aspiring AI Engineer
-          </p>
+          <a className={styles.feature} href={portfolioProjects[0].liveUrl}
+            target="_blank" rel="noopener noreferrer">
+            <strong>SpendWise</strong>
+            <span>Track cash and UPI spending in one place</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
 

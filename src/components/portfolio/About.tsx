@@ -37,22 +37,18 @@ export default function About() {
 
         <div className={styles.description}>
           <p data-reveal="text">
-            I&apos;m Rachit Kaushik, an aspiring AI engineer
-            and independent builder exploring the
-            intersection of intelligence, technology
-            and human problems.
+            I build software around problems I run into. With SpendWise,
+            I wanted to see where my money went across cash and UPI.
           </p>
 
           <p data-reveal="text">
-            My approach is simple - understand the
-            fundamentals, question assumptions and
-            turn knowledge into meaningful products.
+            Mentrith started with a question I kept asking after solving
+            a coding problem. What should I practise next?
           </p>
 
           <p data-reveal="text">
-            I&apos;m working towards becoming a better
-            engineer while exploring the possibilities
-            of building intelligent software.
+            I study AI and machine learning, and practise algorithms
+            in C++ on Codeforces and LeetCode.
           </p>
         </div>
       </div>
