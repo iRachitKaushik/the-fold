@@ -157,12 +157,7 @@ const savedRounds = [
   { date: "14 Dec", name: "Edu 197", rating: 702, change: 300, rank: 5567 },
   { date: "15 Dec", name: "Round 1141", rating: 1016, change: 314, rank: 2158 },
 ];
-const levels = [
-  { name: "Easy", count: 87, color: "#e2e9f3" },
-  { name: "Medium", count: 28, color: "#95abc5" },
-  { name: "Hard", count: 1, color: "#d8ae76" },
-];
-const total = levels.reduce((sum, item) => sum + item.count, 0);
+const snapshot = { Easy: 87, Medium: 28, Hard: 1, activeDays: 79, streak: 37 };
 const formatCount = new Intl.NumberFormat("en-US");
 function useChartEntrance() {
   const ref = useRef<HTMLDivElement>(null);
@@ -266,7 +261,14 @@ function RatingHistory({ data }: { data: Activity | null }) {
   );
 }
 
-function SolvedProblems() {
+function SolvedProblems({ solved }: { solved: Activity["solved"] }) {
+  const stats = solved ?? snapshot;
+  const levels = [
+    { name: "Easy", count: stats.Easy, color: "#e2e9f3" },
+    { name: "Medium", count: stats.Medium, color: "#95abc5" },
+    { name: "Hard", count: stats.Hard, color: "#d8ae76" },
+  ];
+  const total = levels.reduce((sum, item) => sum + item.count, 0);
   const ref = useChartEntrance();
   const [selected, setSelected] = useState<number | null>(null);
   const active = selected === null ? null : levels[selected];
@@ -286,7 +288,7 @@ function SolvedProblems() {
               const start = levels.slice(0, i).reduce((sum, d) => sum + d.count, 0);
               const length = level.count;
               return (
-                <circle key={level.name} cx="100" cy="100" r="89" pathLength={total}
+                <circle key={level.name} cx="100" cy="100" r="89" pathLength={total || 1}
                   transform="rotate(-90 100 100)" stroke={level.color}
                   strokeDasharray={Math.max(0, length - 0.35) + " " + total}
                   strokeDashoffset={-start} opacity={!active || active === level ? 1 : 0.18} />
@@ -308,8 +310,8 @@ function SolvedProblems() {
       </div>
       <div className={styles.summary}>
         <span>{total} solved</span>
-        <span>79 active days</span>
-        <span>37-day best streak</span>
+        {stats.activeDays !== null && <span>{stats.activeDays} active days</span>}
+        {stats.streak !== null && <span>{stats.streak}-day best streak</span>}
       </div>
     </div>
   );
@@ -318,6 +320,9 @@ function SolvedProblems() {
 type Day = { date: string; level: number };
 type Activity = {
   updated: string;
+  solved: { Easy: number; Medium: number; Hard: number; activeDays: number | null; streak: number | null } | null;
+  ratingAt?: string;
+  solvedAt?: string;
   days: Day[] | null;
   rating: { recent: typeof savedRounds; peak: number; contests: number } | null;
 };
@@ -366,29 +371,62 @@ export function CodingActivity() {
   const [data, setData] = useState<Activity | null>(null);
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/activity", { signal: controller.signal })
-      .then(res => res.ok ? res.json() : null)
-      .then(result => {
-        if (result?.updated && !controller.signal.aborted) setData(result);
-      }).catch(() => { /* Preserve dated snapshots while offline. */ });
-    return () => controller.abort();
+    let pending = false;
+    let nextCheck = 0;
+    async function refresh() {
+      if (pending || document.hidden || Date.now() < nextCheck) return;
+      pending = true;
+      nextCheck = Date.now() + 300_000;
+      try {
+        const response = await fetch("/api/activity", {
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]),
+        });
+        if (!response.ok) return;
+        const result: Activity = await response.json();
+        if (!result?.updated || controller.signal.aborted) return;
+        if (result.rating && result.solved && result.days) nextCheck = Date.now() + 3600_000;
+        setData(previous => ({
+          ...result,
+          days: result.days ?? previous?.days ?? null,
+          rating: result.rating ?? previous?.rating ?? null,
+          solved: result.solved ?? previous?.solved ?? null,
+          ratingAt: result.rating ? result.updated : previous?.ratingAt,
+          solvedAt: result.solved ? result.updated : previous?.solvedAt,
+        }));
+      } catch {
+        // Keep the last successful values and their original timestamps.
+      } finally {
+        pending = false;
+      }
+    }
+    void refresh();
+    const timer = window.setInterval(refresh, 300_000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
   }, []);
-  const stamp = data?.rating ? data.updated : "2026-12-16";
-  const label = new Date(stamp).toLocaleDateString("en-GB", {
-    day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata",
-  });
+  function checked(platform: string, timestamp?: string) {
+    const stamp = timestamp ?? "2026-12-16";
+    const label = new Date(stamp).toLocaleDateString("en-GB", {
+      day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata",
+    });
+    return <time dateTime={stamp}>{platform} {timestamp ? "checked" : "snapshot"} · {label}</time>;
+  }
   return (
     <section className={styles.coding} id="coding" aria-labelledby="coding-title">
       <div className={styles.codingHeading}>
         <h2 id="coding-title">Competitive programming</h2>
-        <time dateTime={stamp}>{data?.rating ? "Codeforces" : "Codeforces snapshot"} · {label}</time>
+        {checked("Codeforces", data?.ratingAt)}
       </div>
       <div className={styles.profiles}>
         <RatingHistory data={data} />
-        <SolvedProblems />
+        <SolvedProblems solved={data?.solved ?? null} />
       </div>
       <p className={styles.note} style={{ textAlign: "right" }}>
-        LeetCode snapshot · <time dateTime="2026-12-16">16 Dec 2026</time>
+        {checked("LeetCode", data?.solvedAt)}
       </p>
       {data?.days?.length ? <Calendar days={data.days} /> : (
         <div className={styles.calendar} style={{ minHeight: "clamp(300px, 24vw, 360px)" }}>
