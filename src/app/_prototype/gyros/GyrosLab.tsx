@@ -13,7 +13,6 @@ import {
   type ReactNode,
 } from "react";
 
-import Initialization from "./Initialization";
 import usePortfolioScrollReset from "./usePortfolioScrollReset";
 import styles from "./gyros.module.css";
 import boot from "./initialization.module.css";
@@ -48,6 +47,9 @@ class GraphicsBoundary extends Component<
   }
 }
 
+// Canvas creation precedes the first visible frame. Keep the fallback until onReady.
+const onContextReady = () => undefined;
+
 const query = "(prefers-reduced-motion: reduce)";
 
 function subscribe(callback: () => void) {
@@ -78,20 +80,14 @@ export default function GyrosLab({
     useRenderActivity();
 
   const [paused, setPaused] = useState(false);
-  const [contextReady, setContextReady] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [skipped, setSkipped] = useState(false);
 
   const reduced = useSyncExternalStore(
     subscribe,
     snapshot,
     serverSnapshot
   );
-
-  const onContextReady = useCallback(() => {
-    setContextReady(true);
-  }, []);
 
   const onReady = useCallback(() => {
     setReady(true);
@@ -114,34 +110,8 @@ export default function GyrosLab({
     };
   }, [reduced, ready, failed, onFailure]);
 
-  const target = ready || failed
-    ? 100
-    : contextReady
-      ? 65
-      : 20;
-
-  const skip = useCallback(() => {
-    setSkipped(true);
-
-    requestAnimationFrame(() => {
-      document
-        .querySelector<HTMLElement>(
-          "[data-gyros-screen] h1"
-        )
-        ?.focus();
-    });
-  }, []);
-
   return (
     <>
-      <Initialization
-        target={target}
-        reduced={reduced}
-        skipped={skipped}
-        failed={failed}
-        onSkip={skip}
-      />
-
       <div
         ref={stageRef}
         data-render-state={
@@ -172,7 +142,7 @@ export default function GyrosLab({
           </GraphicsBoundary>
         )}
 
-        {skipped && !ready && !failed && !reduced && (
+        {!ready && !failed && !reduced && (
           <div className={boot.pendingFallback}>
             {fallback}
           </div>
