@@ -3,7 +3,7 @@ export const seo = {
   title: "Rachit Kaushik - Independent Builder",
   url: "https://rachitkaushik.engineer",
   description:
-    "Aspiring AI engineer and independent builder from India. Exploring artificial intelligence, software engineering and meaningful product development.",
+    "I build software in India. Explore SpendWise for tracking cash and UPI spending, and Mentrith for planning coding practice.",
   github: "https://github.com/iRachitKaushik",
 };
 
