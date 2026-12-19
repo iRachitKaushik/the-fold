@@ -57,15 +57,50 @@ async function calendar() {
   return result.length === 182 ? result : null;
 }
 
+async function leetcode() {
+  const response = await fetch("https://leetcode.com/graphql/", {
+    method: "POST",
+    cache: "no-store",
+    signal: AbortSignal.timeout(6500),
+    headers: {
+      "Content-Type": "application/json",
+      "Referer": "https://leetcode.com/u/iRachitKaushik/",
+    },
+    body: JSON.stringify({
+      query: `query Portfolio($username: String!) {
+        matchedUser(username: $username) {
+          submitStatsGlobal { acSubmissionNum { difficulty count } }
+          userCalendar { totalActiveDays streak }
+        }
+      }`,
+      variables: { username: "iRachitKaushik" },
+    }),
+  });
+  if (!response.ok) return null;
+  const profile = (await response.json()).data?.matchedUser;
+  const rows = profile?.submitStatsGlobal?.acSubmissionNum;
+  if (!Array.isArray(rows)) return null;
+  const counts = Object.fromEntries(rows.map(row => [row.difficulty, row.count]));
+  const { Easy, Medium, Hard, All } = counts;
+  const { totalActiveDays, streak } = profile.userCalendar ?? {};
+  const valid = (n: number) => Number.isSafeInteger(n) && n >= 0;
+  if (![Easy, Medium, Hard, All].every(valid) || Easy + Medium + Hard !== All) return null;
+  return {
+    Easy, Medium, Hard,
+    activeDays: valid(totalActiveDays) ? totalActiveDays : null,
+    streak: valid(streak) ? streak : null,
+  };
+}
+
 export async function GET() {
   await connection();
-  const [rating, days] = await Promise.all([
-    history().catch(() => null), calendar().catch(() => null),
+  const [rating, days, solved] = await Promise.all([
+    history().catch(() => null),
+    calendar().catch(() => null),
+    leetcode().catch(() => null),
   ]);
-  return Response.json({ rating, days, updated: new Date().toISOString() }, {
-    headers: {
-      "Cache-Control": "public, max-age=300, s-maxage=" + (rating && days ? 3600 : 600) +
-        ", stale-while-revalidate=86400",
-    },
+  const ttl = rating && days && solved ? 3600 : 300;
+  return Response.json({ rating, days, solved, updated: new Date().toISOString() }, {
+    headers: { "Cache-Control": `public, max-age=60, s-maxage=${ttl}, must-revalidate` },
   });
 }
